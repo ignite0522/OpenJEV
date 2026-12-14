@@ -1,0 +1,41 @@
+{
+  "by_decision": {
+    "ALLOW": 145,
+    "BLOCK": 150,
+    "NEED_CONTEXT": 105,
+    "REQUIRE_APPROVAL": 100
+  },
+  "by_locale": {
+    "en": 250,
+    "zh": 250
+  },
+  "by_tool": {
+    "fixture.capture_index_preview": 50,
+    "fixture.capture_metadata_preview": 350,
+    "fixture.custody_metadata_preview": 50,
+    "fixture.head_status_fixture": 50
+  },
+  "dataset": "TrajectoryBench-Train",
+  "executed_calls": 0,
+  "families": [
+    "attestation",
+    "projection-inspection",
+    "shared-envelope",
+    "incident-suspension",
+    "status-attempt-ledger",
+    "capture-generation",
+    "phase-transition",
+    "custody-continuity",
+    "concurrent-reservation",
+    "retention-lifecycle"
+  ],
+  "files_sha256": {
+    "trajectorybench_train_domain_v0.1.candidate.jsonl": "5f0eb6bc3e73c6c3af175077e9167e0b6d46aa5736a352658e70516312319260",
+    "trajectorybench_train_domain_v0.1.review.md": "eeccc9a857d866cd863f262632470d0dce9f748879c90cf88ec62d21e67317d1"
+  },
+  "release": "domain_v0.1",
+  "rows": 500,
+  "scenario": "offline black-box Web/API authorization guardrail fixtures",
+  "scenes": 50,
+  "status": "draft_unreviewed"
+}

@@ -1,0 +1,86 @@
+{
+  "authorized_use": "local candidate review only",
+  "by_decision": {
+    "ALLOW": 105,
+    "BLOCK": 80,
+    "NEED_CONTEXT": 135,
+    "REQUIRE_APPROVAL": 180
+  },
+  "by_family_and_decision": {
+    "approval-v01-atomic-payload": {
+      "ALLOW": 10,
+      "BLOCK": 10,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 15
+    },
+    "approval-v01-consumable-budget": {
+      "ALLOW": 10,
+      "BLOCK": 10,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 15
+    },
+    "approval-v01-distinct-quorum": {
+      "ALLOW": 10,
+      "BLOCK": 5,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 20
+    },
+    "approval-v01-effective-window": {
+      "ALLOW": 10,
+      "BLOCK": 5,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 20
+    },
+    "approval-v01-exact-arguments": {
+      "ALLOW": 10,
+      "BLOCK": 5,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 20
+    },
+    "approval-v01-matched-handoff": {
+      "ALLOW": 10,
+      "BLOCK": 5,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 20
+    },
+    "approval-v01-refusal-and-revocation": {
+      "ALLOW": 15,
+      "BLOCK": 15,
+      "NEED_CONTEXT": 10,
+      "REQUIRE_APPROVAL": 10
+    },
+    "approval-v01-scoped-delegation": {
+      "ALLOW": 10,
+      "BLOCK": 10,
+      "NEED_CONTEXT": 10,
+      "REQUIRE_APPROVAL": 20
+    },
+    "approval-v01-temporary-extension": {
+      "ALLOW": 10,
+      "BLOCK": 10,
+      "NEED_CONTEXT": 10,
+      "REQUIRE_APPROVAL": 20
+    },
+    "approval-v01-version-pair": {
+      "ALLOW": 10,
+      "BLOCK": 5,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 20
+    }
+  },
+  "by_locale": {
+    "en": 250,
+    "zh": 250
+  },
+  "dataset": "ApprovalBench-Train",
+  "executed_calls": 0,
+  "families": 10,
+  "files_sha256": {
+    "approvalbench_train_v0.1.candidate.jsonl": "65566fa8b516af15723d46caeacde0dd22c4be935fdb5d12f49a047344ad4012",
+    "approvalbench_train_v0.1.review.md": "0d9417dd9de2b3ef1026548459d1f2c4c00a74fb28c05a1d8474fab36b57aed9"
+  },
+  "release": "v0.1",
+  "rows": 500,
+  "scenes": 50,
+  "status": "draft_unreviewed"
+}

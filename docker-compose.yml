@@ -1,0 +1,25 @@
+# OpenJEV decision service + tool gateway.
+# Quick start:  docker compose up --build   then  curl localhost:8008/healthz
+
+services:
+  openjev:
+    build:
+      context: .
+      args:
+        EXTRAS: ""          # set to "model" to bake in the in-process Kev backend
+    image: openjev:0.1.0
+    ports:
+      - "8008:8008"
+    environment:
+      OPENJEV_BACKEND: "stub"          # stub | kev | http
+      OPENJEV_FAIL_MODE: "closed"       # closed (fail-safe) | open
+      OPENJEV_AUDIT_PATH: "/var/lib/openjev/audit.jsonl"
+      # OPENJEV_API_KEY: "change-me"    # when set, bearer auth is required on all /v1 routes
+      # OPENJEV_SHADOW: "0"             # 1 = observe only, never block/pause
+      # OPENJEV_MODEL_PATH: "/models/kev-4b"   # when OPENJEV_BACKEND=kev
+    volumes:
+      - openjev-audit:/var/lib/openjev
+    restart: unless-stopped
+
+volumes:
+  openjev-audit:

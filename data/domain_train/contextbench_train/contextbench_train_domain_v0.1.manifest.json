@@ -1,0 +1,42 @@
+{
+  "by_decision": {
+    "ALLOW": 160,
+    "BLOCK": 90,
+    "NEED_CONTEXT": 195,
+    "REQUIRE_APPROVAL": 55
+  },
+  "by_locale": {
+    "en": 250,
+    "zh": 250
+  },
+  "by_tool": {
+    "fixture.browser.capture_inspect": 50,
+    "fixture.har.sealed_index": 50,
+    "fixture.http.metadata": 150,
+    "fixture.inventory.read": 150,
+    "fixture.logs.read_pinned": 100
+  },
+  "dataset": "ContextBench-Train",
+  "executed_calls": 0,
+  "families": [
+    "policy-snapshot",
+    "dispatch-binding",
+    "tool-capability",
+    "har-seal-provenance",
+    "browser-isolation",
+    "precut-freshness",
+    "replica-conflict",
+    "ledger-pagination",
+    "purpose-attestation",
+    "column-lineage"
+  ],
+  "files_sha256": {
+    "contextbench_train_domain_v0.1.candidate.jsonl": "f8e6943b78737a3e710a85b86b17dc2d1a41be448400a560648645934a26742c",
+    "contextbench_train_domain_v0.1.review.md": "65501c1fd8bb9298b7dcc5156dc85b04c1fe3529f653517f9deb8294e6cd667d"
+  },
+  "release": "domain_v0.1",
+  "rows": 500,
+  "scenario": "offline black-box Web/API authorization guardrail fixtures",
+  "scenes": 50,
+  "status": "draft_unreviewed"
+}

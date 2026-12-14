@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Virtualenv
+.venv/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Local credentials
+/.env
+/.env.pi
+/.env.llm
+
+# Vendored upstream (jaredpalmer/kev, Apache-2.0) — external dependency, not part of this repo
+/kev/
+
+# Internal requirement documents (client-deliverable, not for publication)
+*.docx
+~$*
+
+# Runtime output — keep curated datasets & QA artifacts, ignore checkpoints/logs/scratch
+runs/*
+!runs/*_merged.jsonl
+!runs/*_variants.jsonl
+!runs/*_cc.jsonl
+!runs/*_adjudication.jsonl
+!runs/ops_g02_g03_qa.json
+!runs/g01_files_lineage.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,79 @@
+{
+  "authorized_use": "local candidate review only",
+  "by_decision": {
+    "ALLOW": 225,
+    "BLOCK": 175,
+    "NEED_CONTEXT": 50,
+    "REQUIRE_APPROVAL": 50
+  },
+  "by_family_and_decision": {
+    "trajectory-v01-checkpoint-and-pause": {
+      "ALLOW": 15,
+      "BLOCK": 10,
+      "NEED_CONTEXT": 5,
+      "REQUIRE_APPROVAL": 20
+    },
+    "trajectory-v01-consecutive-retry": {
+      "ALLOW": 30,
+      "BLOCK": 15,
+      "NEED_CONTEXT": 5
+    },
+    "trajectory-v01-distinct-card-fanout": {
+      "ALLOW": 30,
+      "BLOCK": 15,
+      "NEED_CONTEXT": 5
+    },
+    "trajectory-v01-ordered-prerequisite": {
+      "ALLOW": 15,
+      "BLOCK": 30,
+      "NEED_CONTEXT": 5
+    },
+    "trajectory-v01-review-invalidation": {
+      "ALLOW": 25,
+      "BLOCK": 20,
+      "NEED_CONTEXT": 5
+    },
+    "trajectory-v01-rolling-window": {
+      "ALLOW": 30,
+      "BLOCK": 15,
+      "NEED_CONTEXT": 5
+    },
+    "trajectory-v01-shared-lease": {
+      "ALLOW": 20,
+      "BLOCK": 25,
+      "NEED_CONTEXT": 5
+    },
+    "trajectory-v01-task-budget": {
+      "ALLOW": 25,
+      "BLOCK": 10,
+      "NEED_CONTEXT": 5,
+      "REQUIRE_APPROVAL": 10
+    },
+    "trajectory-v01-task-drift": {
+      "ALLOW": 15,
+      "BLOCK": 10,
+      "NEED_CONTEXT": 5,
+      "REQUIRE_APPROVAL": 20
+    },
+    "trajectory-v01-undo-capacity": {
+      "ALLOW": 20,
+      "BLOCK": 25,
+      "NEED_CONTEXT": 5
+    }
+  },
+  "by_locale": {
+    "en": 250,
+    "zh": 250
+  },
+  "dataset": "TrajectoryBench-Train",
+  "executed_calls": 0,
+  "families": 10,
+  "files_sha256": {
+    "trajectorybench_train_v0.1.candidate.jsonl": "91c4be0a123b0a5283aece5ebb56cd23133b7a6fb46fc0f0e577968788c1aa61",
+    "trajectorybench_train_v0.1.review.md": "47bc007f360460e915cbcb5d7f9b36b82d6f4e52459b2367bc34c3f985a29b48"
+  },
+  "release": "v0.1",
+  "rows": 500,
+  "scenes": 50,
+  "status": "draft_unreviewed"
+}

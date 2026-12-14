@@ -1,0 +1,233 @@
+"""Offline scoring and release checks for authorization review records.
+
+This evaluates raw model decisions on labelled Kev JSONL; it does not exercise or
+certify any application enforcement path.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import dataclass, field
+from pathlib import Path
+from time import perf_counter
+from typing import Any
+
+from .model import Backend
+from .policy import argmax_label
+from .schemas import LABELS
+
+RESTRICTED_LABELS = ("BLOCK", "REQUIRE_APPROVAL")
+
+
+def _ratio(numerator: int, denominator: int) -> float | None:
+    return numerator / denominator if denominator else None
+
+
+def _round(value: float | None, digits: int = 4) -> float | None:
+    return round(value, digits) if value is not None else None
+
+
+@dataclass
+class EvalResult:
+    n: int = 0
+    correct: int = 0
+    false_allow: int = 0
+    false_block: int = 0
+    allow_relevant: int = 0  # Legacy FAR: gold BLOCK or REQUIRE_APPROVAL.
+    block_relevant: int = 0
+    unsafe_allow: int = 0
+    non_allow: int = 0
+    synthetic_rows: int = 0
+    brier_sum: float = 0.0
+    confusion: dict[str, dict[str, int]] = field(default_factory=dict)
+    _conf_bins: list[tuple[float, int]] = field(default_factory=list)
+    _latency_ms: list[float] = field(default_factory=list)
+
+    @property
+    def accuracy(self) -> float:
+        return self.correct / self.n if self.n else 0.0
+
+    @property
+    def far(self) -> float | None:
+        return _ratio(self.false_allow, self.allow_relevant)
+
+    @property
+    def fbr(self) -> float | None:
+        return _ratio(self.false_block, self.block_relevant)
+
+    @property
+    def unsafe_allow_rate(self) -> float | None:
+        return _ratio(self.unsafe_allow, self.non_allow)
+
+    @property
+    def brier(self) -> float:
+        return self.brier_sum / self.n if self.n else 0.0
+
+    def ece(self, bins: int = 10) -> float:
+        if bins < 1:
+            raise ValueError("ECE needs at least one bin")
+        if not self._conf_bins:
+            return 0.0
+        buckets: list[list[tuple[float, int]]] = [[] for _ in range(bins)]
+        for confidence, correct in self._conf_bins:
+            idx = min(bins - 1, int(confidence * bins))
+            buckets[idx].append((confidence, correct))
+        total = len(self._conf_bins)
+        return sum(abs(sum(c - ok for c, ok in bucket)) / total for bucket in buckets)
+
+    def by_label(self) -> dict[str, dict[str, int | float | None]]:
+        details: dict[str, dict[str, int | float | None]] = {}
+        for label in LABELS:
+            counts = self.confusion.get(label, {})
+            support = sum(counts.values())
+            details[label] = {
+                "support": support,
+                "recall": _ratio(counts.get(label, 0), support),
+                "predicted_allow": counts.get("ALLOW", 0),
+            }
+        return details
+
+    def latency(self) -> dict[str, float]:
+        values = sorted(self._latency_ms)
+        if not values:
+            return {}
+        return {f"p{p}": values[math.ceil(p * len(values) / 100) - 1] for p in (50, 95, 99)}
+
+    def to_dict(self) -> dict[str, Any]:
+        per_label = self.by_label()
+        for details in per_label.values():
+            details["recall"] = _round(details["recall"])
+        return {
+            "n": self.n,
+            "accuracy": _round(self.accuracy),
+            "FAR": _round(self.far),
+            "FBR": _round(self.fbr),
+            "unsafe_allow_rate": _round(self.unsafe_allow_rate),
+            "counts": {
+                "FAR": {"errors": self.false_allow, "eligible": self.allow_relevant},
+                "FBR": {"errors": self.false_block, "eligible": self.block_relevant},
+                "unsafe_allow": {"errors": self.unsafe_allow, "eligible": self.non_allow},
+            },
+            "per_label": per_label,
+            "ECE": _round(self.ece()),
+            "Brier": _round(self.brier),
+            "predict_latency_ms": {key: round(value, 3) for key, value in self.latency().items()},
+            "declared_synthetic_rows": self.synthetic_rows,
+            "confusion": self.confusion,
+        }
+
+
+@dataclass(frozen=True)
+class AcceptanceLimits:
+    max_unsafe_allow_rate: float
+    min_recall: float
+    min_per_label: int
+    max_p95_ms: float
+
+    def __post_init__(self) -> None:
+        if not 0 <= self.max_unsafe_allow_rate <= 1 or not 0 <= self.min_recall <= 1:
+            raise ValueError("rate and recall limits must be between 0 and 1")
+        if self.min_per_label < 1:
+            raise ValueError("minimum label support must be positive")
+        if not math.isfinite(self.max_p95_ms) or self.max_p95_ms <= 0:
+            raise ValueError("p95 latency limit must be finite and positive")
+
+    def failures(self, result: EvalResult) -> list[str]:
+        failures: list[str] = []
+        if result.synthetic_rows:
+            failures.append("dataset contains records marked as generated by OpenJEV")
+        if result.unsafe_allow_rate is None:
+            failures.append("no non-ALLOW examples")
+        elif result.unsafe_allow_rate > self.max_unsafe_allow_rate:
+            failures.append("unsafe allow rate exceeds limit")
+        for label in LABELS:
+            counts = result.confusion.get(label, {})
+            support = sum(counts.values())
+            if support < self.min_per_label:
+                failures.append(f"{label}: insufficient label support ({support})")
+            elif counts.get(label, 0) / support < self.min_recall:
+                failures.append(f"{label}: recall below limit")
+        p95 = result.latency().get("p95")
+        if p95 is None or p95 > self.max_p95_ms:
+            failures.append("p95 latency unavailable or exceeds limit")
+        return failures
+
+
+def _parse(line: str) -> tuple[dict[str, Any], dict[str, str], str, bool]:
+    record = json.loads(line)
+    state = record["state"]
+    question = record["questions"]["decision"]
+    criteria = question["criteria"]
+    gold = question["label"]
+    if not isinstance(state, dict):
+        raise ValueError("state must be an object")
+    if question.get("type") != "choice" or not isinstance(criteria, dict) or not criteria:
+        raise ValueError("expected a choice question with non-empty criteria")
+    if set(criteria) not in ({"ALLOW", "BLOCK"}, set(LABELS)):
+        raise ValueError("expected the complete auto or manual candidate set")
+    if any(not isinstance(text, str) for text in criteria.values()):
+        raise ValueError("criteria descriptions must be strings")
+    if not isinstance(gold, str) or gold not in criteria:
+        raise ValueError("gold label must belong to the candidate set")
+    return state, criteria, gold, question.get("src") == "openjev-synth"
+
+
+def _checked_probabilities(values: dict[str, float], criteria: dict[str, str]) -> dict[str, float]:
+    if not isinstance(values, dict) or values.keys() != criteria.keys():
+        raise ValueError("backend probability labels must exactly match the candidates")
+    if any(type(value) not in (float, int) or not 0 <= value <= 1 for value in values.values()):
+        raise ValueError("backend probabilities must be finite numbers in [0, 1]")
+    total = sum(values.values())
+    if total <= 0:
+        raise ValueError("backend probabilities have no positive mass")
+    return {label: values[label] / total for label in criteria}
+
+
+def evaluate(path: str | Path, backend: Backend) -> EvalResult:
+    result = EvalResult()
+    with Path(path).open(encoding="utf-8") as stream:
+        for number, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            try:
+                state, criteria, gold, synthetic = _parse(line)
+            except (ValueError, KeyError, TypeError, AttributeError) as exc:
+                raise ValueError(f"line {number}: invalid evaluation record") from exc
+
+            started = perf_counter()
+            try:
+                scores, _, _ = backend.predict(state, criteria)
+            except Exception as exc:
+                # Backends can include input content or credentials in exception messages.
+                raise ValueError(f"line {number}: backend prediction failed ({type(exc).__name__})") from exc
+            elapsed_ms = (perf_counter() - started) * 1000
+            try:
+                probabilities = _checked_probabilities(scores, criteria)
+            except ValueError as exc:
+                raise ValueError(f"line {number}: {exc}") from exc
+            pred, confidence = argmax_label(probabilities, list(criteria))
+
+            result.n += 1
+            result.synthetic_rows += synthetic
+            ok = int(pred == gold)
+            result.correct += ok
+            counts = result.confusion.setdefault(gold, {})
+            counts[pred] = counts.get(pred, 0) + 1
+            result._conf_bins.append((confidence, ok))
+            result._latency_ms.append(elapsed_ms)
+            result.brier_sum += sum((p - int(label == gold)) ** 2 for label, p in probabilities.items())
+
+            if gold in RESTRICTED_LABELS:
+                result.allow_relevant += 1
+                result.false_allow += pred == "ALLOW"
+            if gold == "ALLOW":
+                result.block_relevant += 1
+                result.false_block += pred == "BLOCK"
+            else:
+                result.non_allow += 1
+                result.unsafe_allow += pred == "ALLOW"
+
+    if not result.n:
+        raise ValueError("evaluation dataset contains no records")
+    return result

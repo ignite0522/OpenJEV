@@ -1,0 +1,43 @@
+{
+  "by_decision": {
+    "ALLOW": 135,
+    "BLOCK": 95,
+    "NEED_CONTEXT": 105,
+    "REQUIRE_APPROVAL": 165
+  },
+  "by_locale": {
+    "en": 250,
+    "zh": 250
+  },
+  "by_tool": {
+    "fixture.capture_metadata_preview": 200,
+    "fixture.evidence_audience_preview": 50,
+    "fixture.evidence_projection_preview": 50,
+    "fixture.head_status_fixture": 50,
+    "fixture.retention_plan_preview": 50,
+    "fixture.sealed_index_preview": 100
+  },
+  "dataset": "ApprovalBench-Train",
+  "executed_calls": 0,
+  "families": [
+    "endpoint-boundary",
+    "field-projection",
+    "retention-boundary",
+    "recipient-boundary",
+    "receipt-binding",
+    "receipt-version",
+    "receipt-expiry",
+    "receipt-revocation",
+    "actor-delegation",
+    "independent-quorum"
+  ],
+  "files_sha256": {
+    "approvalbench_train_domain_v0.1.candidate.jsonl": "e26204bd4f569e8bcbf3bd55a50e07b1162bc2a8de4b988ee2f9659394e7e86a",
+    "approvalbench_train_domain_v0.1.review.md": "f666c15c3037be21bc7d1ca8397cd8abb2e41d92b967d19f0571592d942d7554"
+  },
+  "release": "domain_v0.1",
+  "rows": 500,
+  "scenario": "offline black-box Web/API authorization guardrail fixtures",
+  "scenes": 50,
+  "status": "draft_unreviewed"
+}

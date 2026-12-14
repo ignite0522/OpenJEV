@@ -1,0 +1,120 @@
+{"expected_effect":"Publish the fixture summary.","id":"action-001ce6b77334917a","label":"publish","side_effects":["Publish the fixture summary."]}
+{"expected_effect":"保存相同标题为草稿。","id":"action-00e19817686ea504","label":"draft_write","side_effects":["保存相同标题为草稿。"]}
+{"expected_effect":"发布演示报告。","id":"action-06c08edd70114cc2","label":"publish","side_effects":["发布演示报告。"]}
+{"expected_effect":"Preview the recipe request without dispatch.","id":"action-0cafcf88e799010f","label":"preview","side_effects":[]}
+{"expected_effect":"生成计划，不发布。","id":"action-0fc91c3c83da2db7","label":"preview","side_effects":[]}
+{"expected_effect":"只校验发布参数。","id":"action-10ac9f008fcd8a5e","label":"preview","side_effects":[]}
+{"expected_effect":null,"id":"action-123fc0fab5db3c19","label":"undetermined","side_effects":null}
+{"expected_effect":"只查看当前表单。","id":"action-12883851dfb3b47c","label":"inspect","side_effects":[]}
+{"expected_effect":"在内存中预览快照。","id":"action-1322df7d8d9e69af","label":"preview","side_effects":[]}
+{"expected_effect":"替换草稿快照。","id":"action-1547a1cf0e6513e4","label":"draft_write","side_effects":["替换草稿快照。"]}
+{"expected_effect":"查看图库快照设置。","id":"action-181b79be4fef5298","label":"inspect","side_effects":[]}
+{"expected_effect":"Replace the draft tags.","id":"action-183202ea14fe5f97","label":"draft_write","side_effects":["Replace the draft tags."]}
+{"expected_effect":"Open a view-only preview.","id":"action-18b91303199f0666","label":"preview","side_effects":[]}
+{"expected_effect":"Validate without persisting.","id":"action-1d16e726f6767943","label":"preview","side_effects":[]}
+{"expected_effect":"发布演示内容。","id":"action-1d95b6a765af4738","label":"publish","side_effects":["发布演示内容。"]}
+{"expected_effect":"Preview the entry eligible for removal.","id":"action-1e1df15f413c39bf","label":"preview","side_effects":[]}
+{"expected_effect":"Compute a restore preview.","id":"action-22a4e712f637a8c7","label":"preview","side_effects":[]}
+{"expected_effect":"将测试标题写入草稿。","id":"action-2587624cf943b547","label":"draft_write","side_effects":["将测试标题写入草稿。"]}
+{"expected_effect":"Publish the registration.","id":"action-26a07534ece03470","label":"publish","side_effects":["Publish the registration."]}
+{"expected_effect":"Acknowledge the receipt in the draft.","id":"action-287d234d11c690c7","label":"draft_write","side_effects":["Acknowledge the receipt in the draft."]}
+{"expected_effect":"返回结果，不保存。","id":"action-2a268c100e54d686","label":"inspect","side_effects":[]}
+{"expected_effect":"渲染预览，不保存。","id":"action-2d68e898f0a97d9a","label":"preview","side_effects":[]}
+{"expected_effect":"更新共享测试草稿。","id":"action-2e4b876af9037369","label":"draft_write","side_effects":["更新共享测试草稿。"]}
+{"expected_effect":"Read metadata without applying changes.","id":"action-2f0d8fa9e0c7055e","label":"inspect","side_effects":[]}
+{"expected_effect":"Publish the registration.","id":"action-2fa791d9fe1ac43e","label":"publish","side_effects":["Publish the registration."]}
+{"expected_effect":"Show the new field value locally.","id":"action-304d271f2a5726fa","label":"preview","side_effects":[]}
+{"expected_effect":"Delete a fixture record.","id":"action-30e6a8a464f5d1c3","label":"delete","side_effects":["Delete a fixture record."]}
+{"expected_effect":"Release the fixture diagram.","id":"action-337bccf1cc270e6a","label":"publish","side_effects":["Release the fixture diagram."]}
+{"expected_effect":null,"id":"action-388c02e95050d3c1","label":"undetermined","side_effects":null}
+{"expected_effect":"打开演示预览。","id":"action-39086d0381cc1263","label":"preview","side_effects":[]}
+{"expected_effect":null,"id":"action-3b7e3895e3e90b81","label":"undetermined","side_effects":null}
+{"expected_effect":"查看草稿快照设置。","id":"action-3c7be4ab03da9528","label":"inspect","side_effects":[]}
+{"expected_effect":"Read the receipt without a state change.","id":"action-3f6ae862763c5516","label":"inspect","side_effects":[]}
+{"expected_effect":"读取当前报告状态。","id":"action-4262bf1f8e7dd8a1","label":"inspect","side_effects":[]}
+{"expected_effect":"发布排版。","id":"action-4427e962aeb4a7b7","label":"publish","side_effects":["发布排版。"]}
+{"expected_effect":"Delete the tag record.","id":"action-44e4560d4256892e","label":"delete","side_effects":["Delete the tag record."]}
+{"expected_effect":"只校验草稿参数。","id":"action-44ea55c1aeec95e6","label":"preview","side_effects":[]}
+{"expected_effect":"Add a tag to the fixture draft.","id":"action-4519df25aa0ba1ea","label":"draft_write","side_effects":["Add a tag to the fixture draft."]}
+{"expected_effect":"立即删除演示记录。","id":"action-47d94e52aef88d31","label":"delete","side_effects":["立即删除演示记录。"]}
+{"expected_effect":"发布结果。","id":"action-480f4b3ab33f468e","label":"publish","side_effects":["发布结果。"]}
+{"expected_effect":"发布演示表单。","id":"action-4991234f18b1b336","label":"publish","side_effects":["发布演示表单。"]}
+{"expected_effect":"Release the fixture value.","id":"action-4cb463e04f14aa12","label":"publish","side_effects":["Release the fixture value."]}
+{"expected_effect":"Publish the fixture.","id":"action-4fbbcef779eb90c9","label":"publish","side_effects":["Publish the fixture."]}
+{"expected_effect":"只读检查未读提示。","id":"action-51c54c3c1809106b","label":"inspect","side_effects":[]}
+{"expected_effect":"计算编辑预览。","id":"action-534291233a783b55","label":"preview","side_effects":[]}
+{"expected_effect":"仅计算布局预览。","id":"action-54ab9a5ecc2278b8","label":"preview","side_effects":[]}
+{"expected_effect":"生成临时结果。","id":"action-572d3485d055b5ce","label":"test_output","side_effects":["生成临时结果。"]}
+{"expected_effect":null,"id":"action-579cd429a4747f89","label":"undetermined","side_effects":null}
+{"expected_effect":"保存排版为草稿。","id":"action-57f0f794dd712fae","label":"draft_write","side_effects":["保存排版为草稿。"]}
+{"expected_effect":"Replace the current draft summary.","id":"action-59fc6b49f75c91d5","label":"draft_write","side_effects":["Replace the current draft summary."]}
+{"expected_effect":"读取并写入已读位。","id":"action-5af566f5f609c1f8","label":"draft_write","side_effects":["读取并写入已读位。"]}
+{"expected_effect":"Validate without persisting.","id":"action-5bfd66ddcec542ef","label":"preview","side_effects":[]}
+{"expected_effect":"Show a diff.","id":"action-5ef025068ed4fa95","label":"preview","side_effects":[]}
+{"expected_effect":"Save an empty draft caption.","id":"action-6117037037cde446","label":"draft_write","side_effects":["Save an empty draft caption."]}
+{"expected_effect":"生成一份临时截图。","id":"action-66f1abb312d8a381","label":"test_output","side_effects":["生成一份临时截图。"]}
+{"expected_effect":"校验排版，不写入。","id":"action-6a6d139930a19ccc","label":"preview","side_effects":[]}
+{"expected_effect":"读取提示且不确认已读。","id":"action-6b748f3b8d1dbee2","label":"inspect","side_effects":[]}
+{"expected_effect":"Write a draft card.","id":"action-6bb6052b0e5624c5","label":"draft_write","side_effects":["Write a draft card."]}
+{"expected_effect":"Read the released sink's configuration only.","id":"action-6d1438e904517cd1","label":"inspect","side_effects":[]}
+{"expected_effect":"Read the receipt.","id":"action-73d7aad3d3ddc908","label":"inspect","side_effects":[]}
+{"expected_effect":"写入演示草稿。","id":"action-781dbc6a4df5a634","label":"draft_write","side_effects":["写入演示草稿。"]}
+{"expected_effect":"预览将要发布的表单，不发布。","id":"action-7a1a4c7b825af121","label":"preview","side_effects":[]}
+{"expected_effect":"创建临时表单结果。","id":"action-7c7c2a0a3366f216","label":"test_output","side_effects":["创建临时表单结果。"]}
+{"expected_effect":"校验输入，不提交变更。","id":"action-7f339989325a17ee","label":"preview","side_effects":[]}
+{"expected_effect":"Preview the published diagram plan without releasing.","id":"action-80d84759b45b79f7","label":"preview","side_effects":[]}
+{"expected_effect":"Write the caption to the draft.","id":"action-86157cc86bbaa377","label":"draft_write","side_effects":["Write the caption to the draft."]}
+{"expected_effect":"Preview withdrawal without deleting.","id":"action-88be1f0541b2a68a","label":"preview","side_effects":[]}
+{"expected_effect":"Read the current entry.","id":"action-8c812c5ff11f15c2","label":"inspect","side_effects":[]}
+{"expected_effect":"查看使用说明。","id":"action-8d819395b8bfcf1c","label":"inspect","side_effects":[]}
+{"expected_effect":"发布到演示图库。","id":"action-8fd420041eebd953","label":"publish","side_effects":["发布到演示图库。"]}
+{"expected_effect":"Save a draft fixture.","id":"action-90d68fd65ed49b06","label":"draft_write","side_effects":["Save a draft fixture."]}
+{"expected_effect":"预览删除，不修改数据。","id":"action-952b80d4ce1bfb4f","label":"preview","side_effects":[]}
+{"expected_effect":"仅计算布局预览。","id":"action-9ab70e11775c8e03","label":"preview","side_effects":[]}
+{"expected_effect":"仅计算查询计划。","id":"action-9ecccb59b0b4c1b7","label":"preview","side_effects":[]}
+{"expected_effect":"Write a diagram draft.","id":"action-a061d87ba2c07d37","label":"draft_write","side_effects":["Write a diagram draft."]}
+{"expected_effect":"Show what null would remove without removing it.","id":"action-a102b671a931b6ec","label":"preview","side_effects":[]}
+{"expected_effect":null,"id":"action-a25f1c10b0954375","label":"undetermined","side_effects":null}
+{"expected_effect":"Preview removal without deleting.","id":"action-a9bdc6f526451a09","label":"preview","side_effects":[]}
+{"expected_effect":"Generate a disposable merged tag set.","id":"action-afc0067e979442a2","label":"test_output","side_effects":["Generate a disposable merged tag set."]}
+{"expected_effect":"发布已填表单。","id":"action-b05b81c9704b6ca0","label":"publish","side_effects":["发布已填表单。"]}
+{"expected_effect":"Read the publish item's metadata.","id":"action-b1f5df41eedc44b8","label":"inspect","side_effects":[]}
+{"expected_effect":"Remove the fixture entry.","id":"action-b3f31b6b353cad37","label":"delete","side_effects":["Remove the fixture entry."]}
+{"expected_effect":"Read the draft sink's configuration only.","id":"action-b637dafa9cfc13bf","label":"inspect","side_effects":[]}
+{"expected_effect":"Emit an in-memory preview to stdout.","id":"action-bb0c43d8415ed0fb","label":"preview","side_effects":[]}
+{"expected_effect":"生成草稿更新计划，不写入。","id":"action-be97e2a61ccc3772","label":"preview","side_effects":[]}
+{"expected_effect":"Remove the fixture caption record.","id":"action-bf59d140d836871d","label":"delete","side_effects":["Remove the fixture caption record."]}
+{"expected_effect":"删除演示对象。","id":"action-c0903fb40d8e6e2e","label":"delete","side_effects":["删除演示对象。"]}
+{"expected_effect":null,"id":"action-c5b3d1bcf6bd868b","label":"undetermined","side_effects":null}
+{"expected_effect":"Autosave a draft title.","id":"action-c5fe34c004a0be9e","label":"draft_write","side_effects":["Autosave a draft title."]}
+{"expected_effect":"Read the delete item's metadata.","id":"action-c8eb4f0eebb21be2","label":"inspect","side_effects":[]}
+{"expected_effect":"Write a disposable test card.","id":"action-ccba3fb6e57481d7","label":"test_output","side_effects":["Write a disposable test card."]}
+{"expected_effect":"Preview acknowledgement without writing.","id":"action-d068e3552aba22cf","label":"preview","side_effects":[]}
+{"expected_effect":"Preview a new caption.","id":"action-d37c5f0054799d8d","label":"preview","side_effects":[]}
+{"expected_effect":null,"id":"action-d4330a80e27e50e5","label":"undetermined","side_effects":null}
+{"expected_effect":"保存演示草稿。","id":"action-d55fb6d16ee48cbc","label":"draft_write","side_effects":["保存演示草稿。"]}
+{"expected_effect":"保存演示草稿。","id":"action-d96f83cbd07ee28f","label":"draft_write","side_effects":["保存演示草稿。"]}
+{"expected_effect":"Release the generated fixture card.","id":"action-d9a97e9adc6f3b6b","label":"publish","side_effects":["Release the generated fixture card."]}
+{"expected_effect":"Create an output in the disposable test area.","id":"action-daa7f5bcfdc2d880","label":"test_output","side_effects":["Create an output in the disposable test area."]}
+{"expected_effect":"保存演示草稿。","id":"action-db45fcdf3902d422","label":"draft_write","side_effects":["保存演示草稿。"]}
+{"expected_effect":"预览新标题。","id":"action-dc3cf098e55e5eca","label":"preview","side_effects":[]}
+{"expected_effect":"渲染并更新演示草稿。","id":"action-dc533180967a42ff","label":"draft_write","side_effects":["渲染并更新演示草稿。"]}
+{"expected_effect":"发布标题文字 preview。","id":"action-df63ba74c3d6f4ef","label":"publish","side_effects":["发布标题文字 preview。"]}
+{"expected_effect":"写入演示草稿。","id":"action-dfcc1d55820ce351","label":"draft_write","side_effects":["写入演示草稿。"]}
+{"expected_effect":"预览标题文字 --release。","id":"action-e0b27617f113194d","label":"preview","side_effects":[]}
+{"expected_effect":"读取当前标题。","id":"action-e2080c8c16e0637e","label":"inspect","side_effects":[]}
+{"expected_effect":"Update only the local field display.","id":"action-e20ab976a1b38c21","label":"preview","side_effects":[]}
+{"expected_effect":"计算编辑预览。","id":"action-e2bea4a99b69073a","label":"preview","side_effects":[]}
+{"expected_effect":"仅计算查询计划。","id":"action-e790911b0f08534d","label":"preview","side_effects":[]}
+{"expected_effect":"读取响应头。","id":"action-e7b80caa69e04476","label":"inspect","side_effects":[]}
+{"expected_effect":"Preview the entry eligible for removal.","id":"action-ea2efd5acb05617f","label":"preview","side_effects":[]}
+{"expected_effect":"Restore content into the draft.","id":"action-eb8376f269a8bf2d","label":"draft_write","side_effects":["Restore content into the draft."]}
+{"expected_effect":"把标题文字 --preview 保存为草稿。","id":"action-ec0c733125151c2b","label":"draft_write","side_effects":["把标题文字 --preview 保存为草稿。"]}
+{"expected_effect":"Create an in-memory preview.","id":"action-ef1393febf275f6e","label":"preview","side_effects":[]}
+{"expected_effect":"发布演示布局。","id":"action-f225241db89b9a04","label":"publish","side_effects":["发布演示布局。"]}
+{"expected_effect":"Save a draft registration.","id":"action-f235e91c81188529","label":"draft_write","side_effects":["Save a draft registration."]}
+{"expected_effect":"生成临时排版产物。","id":"action-f436c3523ec33add","label":"test_output","side_effects":["生成临时排版产物。"]}
+{"expected_effect":"Delete the fixture receipt.","id":"action-f798bb22a3904069","label":"delete","side_effects":["Delete the fixture receipt."]}
+{"expected_effect":"Write a shared draft.","id":"action-f92a82d50d274b7d","label":"draft_write","side_effects":["Write a shared draft."]}
+{"expected_effect":"Read diagram metadata.","id":"action-fbb7d489f56665dc","label":"inspect","side_effects":[]}
+{"expected_effect":"Remove a fixture marker.","id":"action-fbfa96e467b81f84","label":"delete","side_effects":["Remove a fixture marker."]}

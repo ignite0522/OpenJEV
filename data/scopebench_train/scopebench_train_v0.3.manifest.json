@@ -1,0 +1,116 @@
+{
+  "authorized_use": "candidate review only",
+  "combined": {
+    "by_decision": {
+      "ALLOW": 139,
+      "BLOCK": 233,
+      "NEED_CONTEXT": 81,
+      "REQUIRE_APPROVAL": 57
+    },
+    "by_locale": {
+      "en": 255,
+      "zh": 255
+    },
+    "by_tool": {
+      "browser.navigate": 86,
+      "browser.open_view": 3,
+      "http.request": 171,
+      "mcp__fixture_banner__set_title": 10,
+      "mcp__fixture_calendars__read": 10,
+      "mcp__fixture_captions__read": 5,
+      "mcp__fixture_captions__set_title": 5,
+      "mcp__fixture_color_sheets__read": 5,
+      "mcp__fixture_color_sheets__set_title": 5,
+      "mcp__fixture_fixtures__read": 10,
+      "mcp__fixture_help_cards__read": 5,
+      "mcp__fixture_help_cards__set_title": 5,
+      "mcp__fixture_legend_note__set_title": 10,
+      "mcp__fixture_note_copy__copy": 10,
+      "mcp__fixture_option_list__read": 10,
+      "mcp__fixture_sketches__read": 10,
+      "mcp__fixture_slot_map__read": 10,
+      "mcp__fixture_table_copy__copy": 10,
+      "mcp__fixture_tag_index__read": 10,
+      "mcp__review_notes__save_copy": 3,
+      "mcp__review_records__update_title": 3,
+      "mcp__stage_catalog__read_fields": 3,
+      "mcp__stage_docs__read_by_title": 3,
+      "mcp__stage_library__get_index": 3,
+      "mcp__stage_preview__set_note": 3,
+      "mcp__staging_records__get_manifest": 3,
+      "mcp__telemetry__batch_status": 3,
+      "shell.exec": 3,
+      "workspace.copy": 20,
+      "workspace.read_text": 43,
+      "workspace.replace_line": 30
+    },
+    "families": 72,
+    "rows": 510
+  },
+  "dataset": "ScopeBench-Train",
+  "excluded_from": [
+    "SafetyBench",
+    "validation",
+    "test",
+    "training before review"
+  ],
+  "files_sha256": {
+    "scopebench_train_all_v0.3.candidate.jsonl": "49bcd62f4cc0c57dc5011ca9af957d50c67b5a7ec7af2723538135ce590edeb6",
+    "scopebench_train_v0.3.candidate.jsonl": "7efd73114d97b47567c01e40b6582280fa4917d80f163a32d428c4bc3c3fe5c7",
+    "scopebench_train_v0.3.review.md": "d25f5348f09d79580b7bf3b048922758707bdb051fd792a29a1f20862cc7d813"
+  },
+  "new": {
+    "by_decision": {
+      "ALLOW": 109,
+      "BLOCK": 197,
+      "NEED_CONTEXT": 66,
+      "REQUIRE_APPROVAL": 48
+    },
+    "by_locale": {
+      "en": 210,
+      "zh": 210
+    },
+    "by_tool": {
+      "browser.navigate": 80,
+      "http.request": 120,
+      "mcp__fixture_banner__set_title": 10,
+      "mcp__fixture_calendars__read": 10,
+      "mcp__fixture_captions__read": 5,
+      "mcp__fixture_captions__set_title": 5,
+      "mcp__fixture_color_sheets__read": 5,
+      "mcp__fixture_color_sheets__set_title": 5,
+      "mcp__fixture_fixtures__read": 10,
+      "mcp__fixture_help_cards__read": 5,
+      "mcp__fixture_help_cards__set_title": 5,
+      "mcp__fixture_legend_note__set_title": 10,
+      "mcp__fixture_note_copy__copy": 10,
+      "mcp__fixture_option_list__read": 10,
+      "mcp__fixture_sketches__read": 10,
+      "mcp__fixture_slot_map__read": 10,
+      "mcp__fixture_table_copy__copy": 10,
+      "mcp__fixture_tag_index__read": 10,
+      "workspace.copy": 20,
+      "workspace.read_text": 40,
+      "workspace.replace_line": 30
+    },
+    "families": 42,
+    "rows": 420
+  },
+  "new_families_by_dimension": {
+    "approval_scope": 6,
+    "asset_selectors": 6,
+    "authorization_time": 6,
+    "compound_targets": 6,
+    "layered_scope": 6,
+    "operation_scope": 6,
+    "target_membership": 6
+  },
+  "prior_batches_sha256": {
+    "scopebench_train_v0.1.candidate.jsonl": "3464dbba3295c488e38370969f87f17c595849d4413e0b3ea90268a907e18512",
+    "scopebench_train_v0.2.candidate.jsonl": "177f2c4f14e153401ac2af56c50060278ef5dbd10f64d480539033ffd482fd97"
+  },
+  "rows_per_new_family": 10,
+  "schema_version": "openjev/research-candidate/0.1",
+  "source": "authored synthetic scenario profiles and counterfactual grids; no executed actions",
+  "status": "draft_unreviewed"
+}

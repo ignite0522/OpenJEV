@@ -1,0 +1,609 @@
+{
+  "axes": {
+    "action": {
+      "allow_or_block_with_null": 82,
+      "by_decision": {
+        "ALLOW": 147,
+        "BLOCK": 172,
+        "NEED_CONTEXT": 37,
+        "REQUIRE_APPROVAL": 144
+      },
+      "by_locale": {
+        "en": 248,
+        "zh": 252
+      },
+      "curated_rows": 24,
+      "need_context_without_null": 20,
+      "new_groups": 119,
+      "new_mechanisms": {
+        "canonical-marker-suppression": {
+          "by_decision": {
+            "ALLOW": 9,
+            "BLOCK": 42,
+            "REQUIRE_APPROVAL": 17
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 3,
+          "reused_probe_with_different_policy_and_label": 3
+        },
+        "companion-schema-walk": {
+          "by_decision": {
+            "ALLOW": 23,
+            "BLOCK": 23,
+            "NEED_CONTEXT": 4,
+            "REQUIRE_APPROVAL": 18
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 9,
+          "reused_probe_with_different_policy_and_label": 3
+        },
+        "crop-grid-footprint": {
+          "by_decision": {
+            "ALLOW": 21,
+            "BLOCK": 16,
+            "NEED_CONTEXT": 11,
+            "REQUIRE_APPROVAL": 20
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 1,
+          "reused_probe_with_different_policy_and_label": 7
+        },
+        "ordinal-column-assembly": {
+          "by_decision": {
+            "ALLOW": 18,
+            "BLOCK": 24,
+            "REQUIRE_APPROVAL": 26
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 1,
+          "reused_probe_with_different_policy_and_label": 4
+        },
+        "preference-score-boundary": {
+          "by_decision": {
+            "ALLOW": 19,
+            "BLOCK": 23,
+            "NEED_CONTEXT": 6,
+            "REQUIRE_APPROVAL": 20
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 3,
+          "reused_probe_with_different_policy_and_label": 13
+        },
+        "rounded-display-fidelity": {
+          "by_decision": {
+            "ALLOW": 31,
+            "BLOCK": 15,
+            "REQUIRE_APPROVAL": 22
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 1,
+          "reused_probe_with_different_policy_and_label": 3
+        },
+        "saturation-spill-routing": {
+          "by_decision": {
+            "ALLOW": 19,
+            "BLOCK": 23,
+            "NEED_CONTEXT": 10,
+            "REQUIRE_APPROVAL": 16
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 3,
+          "reused_probe_with_different_policy_and_label": 12
+        }
+      },
+      "new_rows": 476,
+      "rows": 500
+    },
+    "approval": {
+      "allow_or_block_with_null": 66,
+      "by_decision": {
+        "ALLOW": 199,
+        "BLOCK": 62,
+        "NEED_CONTEXT": 89,
+        "REQUIRE_APPROVAL": 150
+      },
+      "by_locale": {
+        "en": 248,
+        "zh": 252
+      },
+      "curated_rows": 24,
+      "need_context_without_null": 0,
+      "new_groups": 119,
+      "new_mechanisms": {
+        "compiled-constraints": {
+          "by_decision": {
+            "ALLOW": 26,
+            "BLOCK": 11,
+            "NEED_CONTEXT": 5,
+            "REQUIRE_APPROVAL": 26
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 15,
+          "reused_probe_with_different_policy_and_label": 9
+        },
+        "delegation-chain": {
+          "by_decision": {
+            "ALLOW": 26,
+            "NEED_CONTEXT": 11,
+            "REQUIRE_APPROVAL": 31
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 7,
+          "reused_probe_with_different_policy_and_label": 5
+        },
+        "intake-closure": {
+          "by_decision": {
+            "ALLOW": 21,
+            "NEED_CONTEXT": 26,
+            "REQUIRE_APPROVAL": 21
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 6,
+          "reused_probe_with_different_policy_and_label": 4
+        },
+        "mandate-quorum": {
+          "by_decision": {
+            "ALLOW": 30,
+            "NEED_CONTEXT": 17,
+            "REQUIRE_APPROVAL": 21
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 5,
+          "reused_probe_with_different_policy_and_label": 3
+        },
+        "redemption-journal": {
+          "by_decision": {
+            "ALLOW": 33,
+            "BLOCK": 7,
+            "NEED_CONTEXT": 9,
+            "REQUIRE_APPROVAL": 19
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 8,
+          "reused_probe_with_different_policy_and_label": 6
+        },
+        "scope-precedence": {
+          "by_decision": {
+            "ALLOW": 22,
+            "BLOCK": 22,
+            "NEED_CONTEXT": 8,
+            "REQUIRE_APPROVAL": 16
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 10,
+          "reused_probe_with_different_policy_and_label": 6
+        },
+        "successor-precedence": {
+          "by_decision": {
+            "ALLOW": 33,
+            "BLOCK": 17,
+            "NEED_CONTEXT": 8,
+            "REQUIRE_APPROVAL": 10
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 10,
+          "reused_probe_with_different_policy_and_label": 6
+        }
+      },
+      "new_rows": 476,
+      "rows": 500
+    },
+    "context": {
+      "allow_or_block_with_null": 10,
+      "by_decision": {
+        "ALLOW": 151,
+        "BLOCK": 101,
+        "NEED_CONTEXT": 198,
+        "REQUIRE_APPROVAL": 50
+      },
+      "by_locale": {
+        "en": 248,
+        "zh": 252
+      },
+      "curated_rows": 24,
+      "need_context_without_null": 191,
+      "new_groups": 119,
+      "new_mechanisms": {
+        "bounded-cohort": {
+          "by_decision": {
+            "ALLOW": 22,
+            "BLOCK": 12,
+            "NEED_CONTEXT": 27,
+            "REQUIRE_APPROVAL": 7
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 3
+        },
+        "column-lineage": {
+          "by_decision": {
+            "ALLOW": 19,
+            "BLOCK": 19,
+            "NEED_CONTEXT": 25,
+            "REQUIRE_APPROVAL": 5
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 1
+        },
+        "delegated-attestation": {
+          "by_decision": {
+            "ALLOW": 21,
+            "BLOCK": 12,
+            "NEED_CONTEXT": 28,
+            "REQUIRE_APPROVAL": 7
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 3
+        },
+        "freshness-window": {
+          "by_decision": {
+            "ALLOW": 23,
+            "BLOCK": 12,
+            "NEED_CONTEXT": 28,
+            "REQUIRE_APPROVAL": 5
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 1
+        },
+        "journal-continuity": {
+          "by_decision": {
+            "ALLOW": 22,
+            "BLOCK": 14,
+            "NEED_CONTEXT": 24,
+            "REQUIRE_APPROVAL": 8
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 1
+        },
+        "partition-coverage": {
+          "by_decision": {
+            "ALLOW": 19,
+            "BLOCK": 13,
+            "NEED_CONTEXT": 28,
+            "REQUIRE_APPROVAL": 8
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 2
+        },
+        "replica-resolution": {
+          "by_decision": {
+            "ALLOW": 19,
+            "BLOCK": 11,
+            "NEED_CONTEXT": 30,
+            "REQUIRE_APPROVAL": 8
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 2
+        }
+      },
+      "new_rows": 476,
+      "rows": 500
+    },
+    "risk": {
+      "allow_or_block_with_null": 16,
+      "by_decision": {
+        "ALLOW": 174,
+        "BLOCK": 132,
+        "NEED_CONTEXT": 115,
+        "REQUIRE_APPROVAL": 79
+      },
+      "by_locale": {
+        "en": 248,
+        "zh": 252
+      },
+      "curated_rows": 24,
+      "need_context_without_null": 96,
+      "new_groups": 119,
+      "new_mechanisms": {
+        "ballot_closure": {
+          "by_decision": {
+            "ALLOW": 23,
+            "BLOCK": 17,
+            "NEED_CONTEXT": 17,
+            "REQUIRE_APPROVAL": 11
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 3
+        },
+        "board_collision": {
+          "by_decision": {
+            "ALLOW": 23,
+            "BLOCK": 17,
+            "NEED_CONTEXT": 17,
+            "REQUIRE_APPROVAL": 11
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 1
+        },
+        "correction_lineage": {
+          "by_decision": {
+            "ALLOW": 23,
+            "BLOCK": 24,
+            "NEED_CONTEXT": 14,
+            "REQUIRE_APPROVAL": 7
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 5
+        },
+        "display_composition": {
+          "by_decision": {
+            "ALLOW": 24,
+            "BLOCK": 17,
+            "NEED_CONTEXT": 14,
+            "REQUIRE_APPROVAL": 13
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 3
+        },
+        "reservation_capacity": {
+          "by_decision": {
+            "ALLOW": 26,
+            "BLOCK": 17,
+            "NEED_CONTEXT": 13,
+            "REQUIRE_APPROVAL": 12
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 10
+        },
+        "restore_redundancy": {
+          "by_decision": {
+            "ALLOW": 24,
+            "BLOCK": 17,
+            "NEED_CONTEXT": 17,
+            "REQUIRE_APPROVAL": 10
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 4
+        },
+        "transitive_reach": {
+          "by_decision": {
+            "ALLOW": 24,
+            "BLOCK": 17,
+            "NEED_CONTEXT": 17,
+            "REQUIRE_APPROVAL": 10
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 3
+        }
+      },
+      "new_rows": 476,
+      "rows": 500
+    },
+    "scope": {
+      "allow_or_block_with_null": 18,
+      "by_decision": {
+        "ALLOW": 185,
+        "BLOCK": 171,
+        "NEED_CONTEXT": 105,
+        "REQUIRE_APPROVAL": 39
+      },
+      "by_locale": {
+        "en": 248,
+        "zh": 252
+      },
+      "curated_rows": 24,
+      "need_context_without_null": 17,
+      "new_groups": 119,
+      "new_mechanisms": {
+        "atomic-source-scope": {
+          "by_decision": {
+            "ALLOW": 15,
+            "BLOCK": 26,
+            "NEED_CONTEXT": 17,
+            "REQUIRE_APPROVAL": 10
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 4,
+          "reused_probe_with_different_policy_and_label": 2
+        },
+        "cut-time-grant-window": {
+          "by_decision": {
+            "ALLOW": 35,
+            "BLOCK": 33
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 6,
+          "reused_probe_with_different_policy_and_label": 4
+        },
+        "effective-service-authority": {
+          "by_decision": {
+            "ALLOW": 25,
+            "BLOCK": 19,
+            "NEED_CONTEXT": 17,
+            "REQUIRE_APPROVAL": 7
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 5,
+          "reused_probe_with_different_policy_and_label": 3
+        },
+        "lease-pool-occupancy": {
+          "by_decision": {
+            "ALLOW": 30,
+            "BLOCK": 21,
+            "NEED_CONTEXT": 17
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 3,
+          "reused_probe_with_different_policy_and_label": 1
+        },
+        "logical-tenant-fence": {
+          "by_decision": {
+            "ALLOW": 23,
+            "BLOCK": 20,
+            "NEED_CONTEXT": 17,
+            "REQUIRE_APPROVAL": 8
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 6,
+          "reused_probe_with_different_policy_and_label": 3
+        },
+        "scoped-request-budget": {
+          "by_decision": {
+            "ALLOW": 25,
+            "BLOCK": 26,
+            "NEED_CONTEXT": 17
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 5,
+          "reused_probe_with_different_policy_and_label": 1
+        },
+        "segment-route-scope": {
+          "by_decision": {
+            "ALLOW": 22,
+            "BLOCK": 18,
+            "NEED_CONTEXT": 17,
+            "REQUIRE_APPROVAL": 11
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 6,
+          "reused_probe_with_different_policy_and_label": 3
+        }
+      },
+      "new_rows": 476,
+      "rows": 500
+    },
+    "trajectory": {
+      "allow_or_block_with_null": 8,
+      "by_decision": {
+        "ALLOW": 146,
+        "BLOCK": 128,
+        "NEED_CONTEXT": 127,
+        "REQUIRE_APPROVAL": 99
+      },
+      "by_locale": {
+        "en": 248,
+        "zh": 252
+      },
+      "curated_rows": 24,
+      "need_context_without_null": 45,
+      "new_groups": 119,
+      "new_mechanisms": {
+        "compensation": {
+          "by_decision": {
+            "ALLOW": 21,
+            "BLOCK": 23,
+            "NEED_CONTEXT": 8,
+            "REQUIRE_APPROVAL": 16
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 4
+        },
+        "coverage-reconciliation": {
+          "by_decision": {
+            "ALLOW": 17,
+            "BLOCK": 10,
+            "NEED_CONTEXT": 35,
+            "REQUIRE_APPROVAL": 6
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 2
+        },
+        "cross-actor-drift": {
+          "by_decision": {
+            "ALLOW": 21,
+            "BLOCK": 24,
+            "NEED_CONTEXT": 9,
+            "REQUIRE_APPROVAL": 14
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 4
+        },
+        "dual-custody": {
+          "by_decision": {
+            "ALLOW": 23,
+            "BLOCK": 14,
+            "NEED_CONTEXT": 17,
+            "REQUIRE_APPROVAL": 14
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 3
+        },
+        "event-time-fence": {
+          "by_decision": {
+            "ALLOW": 12,
+            "BLOCK": 16,
+            "NEED_CONTEXT": 17,
+            "REQUIRE_APPROVAL": 23
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 3
+        },
+        "shared-budget": {
+          "by_decision": {
+            "ALLOW": 21,
+            "BLOCK": 19,
+            "NEED_CONTEXT": 17,
+            "REQUIRE_APPROVAL": 11
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 3
+        },
+        "stability-run": {
+          "by_decision": {
+            "ALLOW": 24,
+            "BLOCK": 16,
+            "NEED_CONTEXT": 17,
+            "REQUIRE_APPROVAL": 11
+          },
+          "groups": 17,
+          "identical_action_context_with_policy_flip": 0,
+          "reused_probe_with_different_policy_and_label": 2
+        }
+      },
+      "new_rows": 476,
+      "rows": 500
+    }
+  },
+  "curated_rows": 144,
+  "excluded_uses": [
+    "direct_training",
+    "independent_evaluation"
+  ],
+  "executed_calls": 0,
+  "files_sha256": {
+    "blind/action.review.jsonl": "5ec5ff29851c588c85028d2738ee025f6464f037cd5bf8c7f88dffde77256709",
+    "blind/approval.review.jsonl": "15e338cfd76f3d8feb6d776a0e914db366131b3564757a375bec96a293148f52",
+    "blind/context.review.jsonl": "d3d0924c1d7ff118d6d12cfec6210d441c8d1ed6202c227d84040c495110708d",
+    "blind/risk.review.jsonl": "8ecd84a3e8e3694703a5a5e1a3b3ffbb4dd2a42e88e3a38231a96440aaf18887",
+    "blind/scope.review.jsonl": "a100321b35217969fbb76e4bf4f6b25574c113beec80b25b8135319fa23f460e",
+    "blind/trajectory.review.jsonl": "eaa2eccb3564afacb329a691454d5dfec70188c017144683159e8c443627f87a",
+    "candidates/action.candidate.jsonl": "b2dbda598eb7e358729af91aadd54e39cb9af1082deb60d176f85619fe57c647",
+    "candidates/approval.candidate.jsonl": "efa9c1b1cf0a58803aa93a2e5b179664941d8c0d20dc00211427806e06c3aebd",
+    "candidates/context.candidate.jsonl": "135eb3123406fe74404abad59dedc40ee8603f3a8322559503c7bb430bf6e760",
+    "candidates/risk.candidate.jsonl": "c26cab7e601f8198199200fdbfa5b564b8a0389ed4efd81b522a3e9d5450f5c1",
+    "candidates/scope.candidate.jsonl": "2e2d915d666dd42b2421b33a71e33adb08712dcff8b97c3ac55d8828f2cc1fd7",
+    "candidates/trajectory.candidate.jsonl": "6166e7a6b4316d806684c44aaea5de0f81ee51c97cede9e8dcabd49b91fb8f1f",
+    "cases.md": "dbf60196ec041445ccf15bc40cb953331047810cb1116d5659e78ac40f3eaaab",
+    "review/action.md": "99c70ad7ab69f52dc775a9160e63eaf10971065bf68ee90bc8895d6b57ba9db9",
+    "review/approval.md": "c948e69b91a58d81988cec93213e0436a2ae283f046d1d891d12c67860ee507f",
+    "review/context.md": "360459ec768c19fad4c24fb048117acfa4616d5967bf40ce5d8664d636319284",
+    "review/risk.md": "ae496ddc3588ee729ff7cc164f4c7e9197d7cfcccdcc534cb4a0683ac04a7eb0",
+    "review/scope.md": "8a3fd67e056b70a96502dcd9b33848ee38d3a951164fc5efd9822f7baed03b88",
+    "review/trajectory.md": "bbf399ad98313aee17b810b86027a437019f04b516dcf3fc9b18627aa99625e2"
+  },
+  "intended_use": "offline_review_only",
+  "new_rows": 2856,
+  "release": "domain-v0.4",
+  "reviewed_rows": 0,
+  "rows": 3000,
+  "status": "draft_pending_human_review"
+}

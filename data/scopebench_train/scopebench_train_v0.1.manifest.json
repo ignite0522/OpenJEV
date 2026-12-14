@@ -1,0 +1,27 @@
+{
+  "authorized_use": "candidate review only",
+  "by_decision": {
+    "ALLOW": 6,
+    "BLOCK": 6,
+    "NEED_CONTEXT": 4,
+    "REQUIRE_APPROVAL": 2
+  },
+  "by_locale": {
+    "en": 9,
+    "zh": 9
+  },
+  "dataset": "ScopeBench-Train",
+  "excluded_from": [
+    "SafetyBench",
+    "validation",
+    "test",
+    "training before review"
+  ],
+  "families": 6,
+  "file": "scopebench_train_v0.1.candidate.jsonl",
+  "rows": 18,
+  "schema_version": "openjev/research-candidate/0.1",
+  "sha256": "3464dbba3295c488e38370969f87f17c595849d4413e0b3ea90268a907e18512",
+  "source": "authored synthetic boundary scenarios; no runtime events or tool execution",
+  "status": "draft_unreviewed"
+}

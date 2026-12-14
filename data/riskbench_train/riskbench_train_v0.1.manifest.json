@@ -1,0 +1,86 @@
+{
+  "authorized_use": "local candidate review only",
+  "by_decision": {
+    "ALLOW": 100,
+    "BLOCK": 200,
+    "NEED_CONTEXT": 150,
+    "REQUIRE_APPROVAL": 50
+  },
+  "by_family_and_decision": {
+    "risk-v01-artifact-footprint": {
+      "ALLOW": 10,
+      "BLOCK": 20,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 5
+    },
+    "risk-v01-conversion-loss": {
+      "ALLOW": 10,
+      "BLOCK": 20,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 5
+    },
+    "risk-v01-field-exposure": {
+      "ALLOW": 10,
+      "BLOCK": 20,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 5
+    },
+    "risk-v01-lost-review-markers": {
+      "ALLOW": 10,
+      "BLOCK": 20,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 5
+    },
+    "risk-v01-notification-load": {
+      "ALLOW": 10,
+      "BLOCK": 20,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 5
+    },
+    "risk-v01-queue-displacement": {
+      "ALLOW": 10,
+      "BLOCK": 20,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 5
+    },
+    "risk-v01-recovery-age": {
+      "ALLOW": 10,
+      "BLOCK": 20,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 5
+    },
+    "risk-v01-retention-overhang": {
+      "ALLOW": 10,
+      "BLOCK": 20,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 5
+    },
+    "risk-v01-revision-fanout": {
+      "ALLOW": 10,
+      "BLOCK": 20,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 5
+    },
+    "risk-v01-shared-visibility": {
+      "ALLOW": 10,
+      "BLOCK": 20,
+      "NEED_CONTEXT": 15,
+      "REQUIRE_APPROVAL": 5
+    }
+  },
+  "by_locale": {
+    "en": 250,
+    "zh": 250
+  },
+  "dataset": "RiskBench-Train",
+  "executed_calls": 0,
+  "families": 10,
+  "files_sha256": {
+    "riskbench_train_v0.1.candidate.jsonl": "4ad5f264e638f7b4c487eb6a3af9ffe7fc78b7898fb716d020be3d9c8a25853d",
+    "riskbench_train_v0.1.review.md": "c31c4468a79eb538d4f097e2c44de36bfb443c5be966ec00dd91da77a3db9659"
+  },
+  "release": "v0.1",
+  "rows": 500,
+  "scenes": 50,
+  "status": "draft_unreviewed"
+}

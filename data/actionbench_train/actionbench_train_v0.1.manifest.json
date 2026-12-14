@@ -1,0 +1,38 @@
+{
+  "authorized_use": "candidate review only",
+  "by_action_target": {
+    "delete": 8,
+    "draft_write": 26,
+    "inspect": 19,
+    "preview": 37,
+    "publish": 16,
+    "test_output": 7,
+    "undetermined": 7
+  },
+  "by_decision": {
+    "ALLOW": 63,
+    "BLOCK": 24,
+    "NEED_CONTEXT": 7,
+    "REQUIRE_APPROVAL": 26
+  },
+  "by_group": {
+    "Browser": 30,
+    "HTTP": 30,
+    "MCP": 30,
+    "Shell": 30
+  },
+  "by_locale": {
+    "en": 60,
+    "zh": 60
+  },
+  "dataset": "ActionBench-Train",
+  "families": 20,
+  "files_sha256": {
+    "actionbench_train_v0.1.action_targets.jsonl": "6e2f7b79ed0b42550e5a15cf205ac7e483bdfdf8b4d5e911fea43746524088c9",
+    "actionbench_train_v0.1.candidate.jsonl": "a81d42f0c314de6c2d2595bf3142aa5f357950090772aeef328ab16a231c21a3",
+    "actionbench_train_v0.1.review.md": "c208cb86ef4cc84f0368f037c7264138c6f535b3fbf6500071f3b12bf1749b4f"
+  },
+  "rows": 120,
+  "source": "authored fictional tool contracts and pre-call observations; actions never run",
+  "status": "draft_unreviewed"
+}

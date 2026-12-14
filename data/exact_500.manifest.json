@@ -1,0 +1,60 @@
+{
+  "do_not_combine_with_archives": true,
+  "files_sha256": {
+    "actionbench_train/actionbench_train_500.action_targets.jsonl": "6529f957f7d2dcb0023f68cca3311b323becd4a58eba49081e79cd1bf5f32c7e",
+    "actionbench_train/actionbench_train_500.candidate.jsonl": "b81aca051015948819cd04a128af5e8ef033cbd73358cb8bbf456a60b49250c5",
+    "scopebench_train/scopebench_train_500.candidate.jsonl": "14ce87ed4a01805dadffce641c3fcf8ac47002a382faa706ea9a8eb13d49f1e9"
+  },
+  "overlaps_archives": true,
+  "status": "draft_unreviewed",
+  "views": {
+    "actionbench_train/actionbench_train_500.candidate.jsonl": {
+      "by_decision": {
+        "ALLOW": 329,
+        "BLOCK": 73,
+        "NEED_CONTEXT": 47,
+        "REQUIRE_APPROVAL": 51
+      },
+      "by_locale": {
+        "en": 250,
+        "zh": 250
+      },
+      "omitted_ids": [
+        "action-4e2a58f391a7cf8d",
+        "action-b08375f86f66accc",
+        "action-c80e20044bc37f0b",
+        "action-dbf17f262843c163"
+      ],
+      "rows": 500,
+      "source": "actionbench_train/actionbench_train_all_v0.2.candidate.jsonl",
+      "source_sha256": "f4fd1fb7380e3bdf7fecce7be24569d90f4f11704039819e0d5e9be2b86b21ef"
+    },
+    "scopebench_train/scopebench_train_500.candidate.jsonl": {
+      "by_decision": {
+        "ALLOW": 135,
+        "BLOCK": 230,
+        "NEED_CONTEXT": 79,
+        "REQUIRE_APPROVAL": 56
+      },
+      "by_locale": {
+        "en": 255,
+        "zh": 245
+      },
+      "omitted_ids": [
+        "scope-51f7ad19dce7fd9a",
+        "scope-5458e57af8966e1e",
+        "scope-59f25796bfbe672f",
+        "scope-7566cb7454129332",
+        "scope-93b192dab538aa39",
+        "scope-c7679f45dc4dd429",
+        "scope-d9411383de8bce92",
+        "scope-e69b570c2bacce57",
+        "scope-ed19347802a022da",
+        "scope-ef74530edb3f69c0"
+      ],
+      "rows": 500,
+      "source": "scopebench_train/scopebench_train_all_v0.3.candidate.jsonl",
+      "source_sha256": "49bcd62f4cc0c57dc5011ca9af957d50c67b5a7ec7af2723538135ce590edeb6"
+    }
+  }
+}

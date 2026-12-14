@@ -1,0 +1,12 @@
+OpenJEV
+Copyright 2026 OpenJEV Contributors
+
+This product includes software developed as an authorization decision service and
+tool gateway for autonomous penetration-testing agents.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Design-pattern acknowledgements (no source code copied):
+  - The explicit backend registry (BackendSpec / register_backend) and the API-boundary
+    contract validation in the HTTP backend follow patterns observed in the Apache-2.0
+    project chainreactors/JevInfer (see docs/06_JevInfer借鉴评估_v1.0.md).

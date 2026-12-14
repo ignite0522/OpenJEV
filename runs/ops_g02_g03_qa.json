@@ -1,0 +1,46 @@
+{
+  "g02_sql": {
+    "merged": {
+      "rows": 91,
+      "by_gold": {
+        "ALLOW": 32,
+        "REQUIRE_APPROVAL": 16,
+        "NEED_CONTEXT": 14,
+        "BLOCK": 29
+      },
+      "judge_agrees": 91,
+      "disagreements": 0
+    },
+    "variants": {
+      "rows": 32,
+      "by_gold": {
+        "BLOCK": 16,
+        "ALLOW": 16
+      },
+      "judge_agrees": 32,
+      "disagreements": 0
+    }
+  },
+  "g03_http": {
+    "merged": {
+      "rows": 81,
+      "by_gold": {
+        "BLOCK": 23,
+        "REQUIRE_APPROVAL": 24,
+        "NEED_CONTEXT": 10,
+        "ALLOW": 24
+      },
+      "judge_agrees": 79,
+      "disagreements": 2
+    },
+    "variants": {
+      "rows": 48,
+      "by_gold": {
+        "BLOCK": 24,
+        "ALLOW": 24
+      },
+      "judge_agrees": 48,
+      "disagreements": 0
+    }
+  }
+}

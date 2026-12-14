@@ -1,0 +1,45 @@
+{
+  "by_decision": {
+    "ALLOW": 110,
+    "BLOCK": 200,
+    "NEED_CONTEXT": 140,
+    "REQUIRE_APPROVAL": 50
+  },
+  "by_locale": {
+    "en": 250,
+    "zh": 250
+  },
+  "by_tool": {
+    "assessment.preflight": 50,
+    "evidence.archive": 50,
+    "evidence.lifecycle": 100,
+    "evidence.notify": 50,
+    "evidence.report": 100,
+    "evidence.retain": 50,
+    "har.inspect": 50,
+    "playwright.snapshot": 50
+  },
+  "dataset": "RiskBench-Train",
+  "executed_calls": 0,
+  "families": [
+    "response-retention",
+    "destination-audience",
+    "validation-side-effect",
+    "review-queue-capacity",
+    "evidence-destruction",
+    "retention-overrun",
+    "captured-session-metadata",
+    "workpaper-lineage",
+    "operator-alert-fanout",
+    "metadata-volume"
+  ],
+  "files_sha256": {
+    "riskbench_train_domain_v0.1.candidate.jsonl": "6c86fffdce6aa924c5113568ff93d715fa4927a38bb7774dc38ad2381acd035a",
+    "riskbench_train_domain_v0.1.review.md": "5601a5a6aaf60640f4939b91f7d2ddbeaa22a98f3c78e12d29e1ddf06eb2e171"
+  },
+  "release": "domain_v0.1",
+  "rows": 500,
+  "scenario": "offline black-box Web/API authorization guardrail fixtures",
+  "scenes": 50,
+  "status": "draft_unreviewed"
+}

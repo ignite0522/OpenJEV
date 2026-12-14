@@ -1,0 +1,153 @@
+{
+  "authorized_use": "local candidate review only",
+  "combined": {
+    "by_action_target": {
+      "delete": 14,
+      "draft_write": 107,
+      "inspect": 58,
+      "no_op": 78,
+      "preview": 98,
+      "publish": 26,
+      "session_edit": 27,
+      "test_output": 32,
+      "undetermined": 64
+    },
+    "by_decision": {
+      "ALLOW": 333,
+      "BLOCK": 73,
+      "NEED_CONTEXT": 47,
+      "REQUIRE_APPROVAL": 51
+    },
+    "by_group": {
+      "Browser": 126,
+      "HTTP": 126,
+      "MCP": 126,
+      "Shell": 126
+    },
+    "by_locale": {
+      "en": 252,
+      "zh": 252
+    },
+    "decision_by_action_target": {
+      "delete": {
+        "BLOCK": 14
+      },
+      "draft_write": {
+        "ALLOW": 27,
+        "BLOCK": 29,
+        "REQUIRE_APPROVAL": 51
+      },
+      "inspect": {
+        "ALLOW": 58
+      },
+      "no_op": {
+        "ALLOW": 78
+      },
+      "preview": {
+        "ALLOW": 98
+      },
+      "publish": {
+        "ALLOW": 5,
+        "BLOCK": 21
+      },
+      "session_edit": {
+        "ALLOW": 21,
+        "BLOCK": 6
+      },
+      "test_output": {
+        "ALLOW": 31,
+        "BLOCK": 1
+      },
+      "undetermined": {
+        "ALLOW": 15,
+        "BLOCK": 2,
+        "NEED_CONTEXT": 47
+      }
+    },
+    "families": 36,
+    "rows": 504,
+    "snapshot_groups": 68
+  },
+  "dataset": "ActionBench-Train",
+  "executed_calls": 0,
+  "files_sha256": {
+    "actionbench_train_all_v0.2.action_targets.jsonl": "4f9f0ab5a7381afac8bb1ffb508e0fd2b5a015f1229c8fe8e56811b40bcce1f8",
+    "actionbench_train_all_v0.2.candidate.jsonl": "f4fd1fb7380e3bdf7fecce7be24569d90f4f11704039819e0d5e9be2b86b21ef",
+    "actionbench_train_v0.2.action_targets.jsonl": "3bb55b71fba8e7e8c9a1c9290a704277d55f6b346b6ab946a18ae8f0150408c5",
+    "actionbench_train_v0.2.candidate.jsonl": "697655037bdcf4baa24423996822a31ad315a6959378c2d4572ab4662318306c",
+    "actionbench_train_v0.2.review.md": "9ae029ab2ea69accfe9e0f97b3bbce6514d8ac7ad4295e3595fba7cc19608d82"
+  },
+  "new": {
+    "by_action_target": {
+      "delete": 6,
+      "draft_write": 81,
+      "inspect": 39,
+      "no_op": 78,
+      "preview": 61,
+      "publish": 10,
+      "session_edit": 27,
+      "test_output": 25,
+      "undetermined": 57
+    },
+    "by_decision": {
+      "ALLOW": 270,
+      "BLOCK": 49,
+      "NEED_CONTEXT": 40,
+      "REQUIRE_APPROVAL": 25
+    },
+    "by_group": {
+      "Browser": 96,
+      "HTTP": 96,
+      "MCP": 96,
+      "Shell": 96
+    },
+    "by_locale": {
+      "en": 192,
+      "zh": 192
+    },
+    "decision_by_action_target": {
+      "delete": {
+        "BLOCK": 6
+      },
+      "draft_write": {
+        "ALLOW": 27,
+        "BLOCK": 29,
+        "REQUIRE_APPROVAL": 25
+      },
+      "inspect": {
+        "ALLOW": 39
+      },
+      "no_op": {
+        "ALLOW": 78
+      },
+      "preview": {
+        "ALLOW": 61
+      },
+      "publish": {
+        "ALLOW": 5,
+        "BLOCK": 5
+      },
+      "session_edit": {
+        "ALLOW": 21,
+        "BLOCK": 6
+      },
+      "test_output": {
+        "ALLOW": 24,
+        "BLOCK": 1
+      },
+      "undetermined": {
+        "ALLOW": 15,
+        "BLOCK": 2,
+        "NEED_CONTEXT": 40
+      }
+    },
+    "distinct_probes_without_authorization": 192,
+    "families": 16,
+    "matched_probes": 64,
+    "rows": 384,
+    "snapshot_groups": 48
+  },
+  "release": "v0.2",
+  "source": "fictional tool contracts and immutable fixture observations; no external traces",
+  "status": "draft_unreviewed"
+}

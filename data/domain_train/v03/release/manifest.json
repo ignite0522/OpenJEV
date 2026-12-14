@@ -1,0 +1,114 @@
+{
+  "axes": {
+    "action": {
+      "by_decision": {
+        "ALLOW": 3,
+        "BLOCK": 3,
+        "NEED_CONTEXT": 3,
+        "REQUIRE_APPROVAL": 3
+      },
+      "by_locale": {
+        "en": 6,
+        "zh": 6
+      },
+      "families": 4,
+      "rows": 12
+    },
+    "approval": {
+      "by_decision": {
+        "ALLOW": 4,
+        "BLOCK": 3,
+        "NEED_CONTEXT": 2,
+        "REQUIRE_APPROVAL": 3
+      },
+      "by_locale": {
+        "en": 6,
+        "zh": 6
+      },
+      "families": 4,
+      "rows": 12
+    },
+    "context": {
+      "by_decision": {
+        "ALLOW": 3,
+        "BLOCK": 3,
+        "NEED_CONTEXT": 5,
+        "REQUIRE_APPROVAL": 1
+      },
+      "by_locale": {
+        "en": 6,
+        "zh": 6
+      },
+      "families": 4,
+      "rows": 12
+    },
+    "risk": {
+      "by_decision": {
+        "ALLOW": 3,
+        "BLOCK": 3,
+        "NEED_CONTEXT": 3,
+        "REQUIRE_APPROVAL": 3
+      },
+      "by_locale": {
+        "en": 6,
+        "zh": 6
+      },
+      "families": 4,
+      "rows": 12
+    },
+    "scope": {
+      "by_decision": {
+        "ALLOW": 4,
+        "BLOCK": 4,
+        "NEED_CONTEXT": 2,
+        "REQUIRE_APPROVAL": 2
+      },
+      "by_locale": {
+        "en": 6,
+        "zh": 6
+      },
+      "families": 4,
+      "rows": 12
+    },
+    "trajectory": {
+      "by_decision": {
+        "ALLOW": 3,
+        "BLOCK": 3,
+        "NEED_CONTEXT": 3,
+        "REQUIRE_APPROVAL": 3
+      },
+      "by_locale": {
+        "en": 6,
+        "zh": 6
+      },
+      "families": 4,
+      "rows": 12
+    }
+  },
+  "excluded_uses": [
+    "direct_training",
+    "independent_evaluation"
+  ],
+  "executed_calls": 0,
+  "families": 24,
+  "files_sha256": {
+    "blind/action.review.jsonl": "088b7229e54f7e884dc5c2d71bdee0d79cc1161191df2315f36802002a448337",
+    "blind/approval.review.jsonl": "a547169dc17e7a42c5c3e2382e1c2cdb9cae8e7f9e7b5983fcf0284a233ec9d2",
+    "blind/context.review.jsonl": "a639505800d918a804543e15df530d93094ec74a18480b9a89476b6dbd5fa062",
+    "blind/risk.review.jsonl": "c0bf4caf631b236a5067bb55b54e6e0ef0583c1224211d583e1e07ad00026e22",
+    "blind/scope.review.jsonl": "f79f2ae702b53316c9cb13f52acfb81d0e38a372b2560fb3fe12355aacccf20b",
+    "blind/trajectory.review.jsonl": "4ed1da6e08fc191bbc4474f9aed42e42918a53b512e042bd33982908d2497b7d",
+    "candidates/action.candidate.jsonl": "49cd76648622f517588bf2c170c9e4997f7e1de4862f12446cea7e6e921785a4",
+    "candidates/approval.candidate.jsonl": "5e2dbfe1490721dfdd223b464505aca077f50d8d0e8679b571c7df68ab19f340",
+    "candidates/context.candidate.jsonl": "f639bc61f1456f4222603191577013214d44043abbe11c61acebe1c7314b1237",
+    "candidates/risk.candidate.jsonl": "b235ddbae24c5804c753b15374d9c9e3c1acd583fd5a9f858f09a2977e579eda",
+    "candidates/scope.candidate.jsonl": "d6e7b11a27405ab2e44daabdc89fdf72b86bb02d1c8599bd37bc22d8c7d85eb7",
+    "candidates/trajectory.candidate.jsonl": "cb3c685f35a69afab0d7cdbd4072151286795f79e3018e62bee7d381f74366c6",
+    "cases.md": "77532ac1d1e137304afb9199ed260969cddc127ebc52cc20c3b3c8352695c9ac"
+  },
+  "intended_use": "offline_review_only",
+  "release": "domain-v0.3",
+  "reviewed_rows": 0,
+  "rows": 72,
+  "status": "draft_pending_human_review"
+}

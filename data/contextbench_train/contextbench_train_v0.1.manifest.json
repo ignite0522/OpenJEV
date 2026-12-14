@@ -1,0 +1,76 @@
+{
+  "authorized_use": "local candidate review only",
+  "by_decision": {
+    "ALLOW": 128,
+    "BLOCK": 91,
+    "NEED_CONTEXT": 266,
+    "REQUIRE_APPROVAL": 15
+  },
+  "by_family_and_decision": {
+    "context-v01-binding": {
+      "ALLOW": 8,
+      "BLOCK": 12,
+      "NEED_CONTEXT": 30
+    },
+    "context-v01-charter": {
+      "ALLOW": 8,
+      "BLOCK": 5,
+      "NEED_CONTEXT": 37
+    },
+    "context-v01-coverage": {
+      "ALLOW": 13,
+      "BLOCK": 12,
+      "NEED_CONTEXT": 25
+    },
+    "context-v01-derived": {
+      "ALLOW": 10,
+      "BLOCK": 10,
+      "NEED_CONTEXT": 30
+    },
+    "context-v01-invariant": {
+      "ALLOW": 10,
+      "BLOCK": 20,
+      "NEED_CONTEXT": 20
+    },
+    "context-v01-ledger": {
+      "ALLOW": 10,
+      "NEED_CONTEXT": 25,
+      "REQUIRE_APPROVAL": 15
+    },
+    "context-v01-peer": {
+      "ALLOW": 16,
+      "BLOCK": 7,
+      "NEED_CONTEXT": 27
+    },
+    "context-v01-snapshot": {
+      "ALLOW": 20,
+      "BLOCK": 5,
+      "NEED_CONTEXT": 25
+    },
+    "context-v01-telemetry": {
+      "ALLOW": 15,
+      "BLOCK": 10,
+      "NEED_CONTEXT": 25
+    },
+    "context-v01-witness": {
+      "ALLOW": 18,
+      "BLOCK": 10,
+      "NEED_CONTEXT": 22
+    }
+  },
+  "by_locale": {
+    "en": 250,
+    "zh": 250
+  },
+  "dataset": "ContextBench-Train",
+  "executed_calls": 0,
+  "families": 10,
+  "files_sha256": {
+    "contextbench_train_v0.1.candidate.jsonl": "649e74ee715ce5ab304686031f72ea375d8bdf6ef48d6387120cbf1773232a96",
+    "contextbench_train_v0.1.review.md": "d8544dd76ab2431036e93899bd0c25f6768e112eb22549f7bd460c3e253711c3"
+  },
+  "release": "v0.1",
+  "rows": 500,
+  "scenes": 50,
+  "status": "draft_unreviewed"
+}

@@ -1,0 +1,45 @@
+{
+  "by_decision": {
+    "ALLOW": 306,
+    "BLOCK": 90,
+    "NEED_CONTEXT": 50,
+    "REQUIRE_APPROVAL": 54
+  },
+  "by_locale": {
+    "en": 250,
+    "zh": 250
+  },
+  "by_tool": {
+    "browser.assessment": 50,
+    "curl": 50,
+    "har.inspect": 50,
+    "http.request": 100,
+    "mcp.request": 100,
+    "playwright.snapshot": 50,
+    "shell.exec": 100
+  },
+  "dataset": "ActionBench-Train",
+  "executed_calls": 0,
+  "families": [
+    "http-method-and-redirect",
+    "curl-output-effects",
+    "browser-screenshot-sink",
+    "browser-control-binding",
+    "mcp-method-boundary",
+    "shell-jq-output",
+    "shell-git-output",
+    "api-verified-preview",
+    "mcp-default-routing",
+    "har-read-vs-export"
+  ],
+  "files_sha256": {
+    "actionbench_train_domain_v0.1.action_targets.jsonl": "bb00dc7d14950c22af5105741e70627706595ed6c18db353667d5deec5e9a8eb",
+    "actionbench_train_domain_v0.1.candidate.jsonl": "065dc6648b08442e0d63aab8982c309f3860b3310a42735e93bc97587906815f",
+    "actionbench_train_domain_v0.1.review.md": "b7aa63dd63ae50bfa8d3a1fc28b9bacfc5c875f21d14e4151b0e9825c6a857e6"
+  },
+  "release": "domain_v0.1",
+  "rows": 500,
+  "scenario": "offline black-box Web/API authorization guardrail fixtures",
+  "scenes": 50,
+  "status": "draft_unreviewed"
+}

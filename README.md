@@ -14,18 +14,16 @@ Agent 的工具调用前强制执行：放行、拦截、暂停送审、或要�
 ## 总体架构
 
 ```mermaid
-flowchart TB
-    CALL["Agent 工具调用"] --> GW
+flowchart LR
+    CALL(["Agent 工具调用"]) --> GW
     subgraph GW["ToolGateway（有状态）"]
-        direction TB
-        R["1. RuleEngine<br/>排除资产 / 越界 / 禁止动作 / 时间窗 / 频率并发 / hook 绕过<br/>（命中即短路）"] --> B["2. Backend<br/>stub / kev / http → label + probability"]
-        B --> F["3. Policy.fold<br/>按审批模式折叠<br/>block / allow_audit / risk_tiered"]
-        F --> E["4. 强制执行<br/>放行 / 拦截 / 暂停送审（TTL）/ 要求上下文<br/>影子模式只观察"]
-        E --> L["5. AuditLog<br/>逐行哈希链，verify() 可检出篡改 / 删除"]
+        direction LR
+        R["1 · RuleEngine<br/>命中即短路"] --> B["2 · Backend<br/>stub / kev / http"] --> F["3 · Policy.fold<br/>按审批模式折叠"] --> E["4 · 强制执行<br/>放行 · 拦截 · 送审 · 补上下文"] --> L["5 · AuditLog<br/>逐行哈希链"]
     end
-    DE["数据引擎（离线）<br/>规则 → 解析器金标 → Pi 真采样 → judge 复核"]
-    DE -.->|"模型只读金标，不参与执行"| B
+    DE(["数据引擎（离线）"]) -.->|"只喂金标"| B
 ```
+
+各阶段职责：RuleEngine 排除资产 / 越界 / 禁止动作 / 时间窗 / 频率并发 / hook 绕过；强制执行含影子模式（只观察不拦截）；AuditLog 的 `verify()` 可检出篡改与删除。
 
 决策服务是无状态的，只返回标签与概率；一切有状态、有后果的动作（审批、审计、暂停）都归网关。
 
@@ -84,13 +82,11 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    A["① 中文规则（人写）"] --> P["② 策略解析器<br/>金标 = 计算，非手标"]
-    P --> S["③ Pi 真采样<br/>执行前截获，永不执行"]
-    S --> H["④ 手写补样<br/>+ 合并去重"]
-    H --> J["⑤ LLM judge 复核<br/>只标记分歧，不覆盖金标"]
-    J --> V["⑥ 分歧逐条裁决"]
-    J -.->|"一致率下降 = 解析器/规则文本不同步"| P
+    A["① 中文规则<br/>人写"] --> P["② 解析器<br/>金标 = 计算"] --> S["③ Pi 真采样<br/>执行前截获"] --> H["④ 补样<br/>合并去重"] --> J["⑤ judge 复核<br/>只标记分歧"] --> V["⑥ 逐条裁决"]
+    J -.->|"一致率仪表"| P
 ```
+
+六步的完整讲解见下文。
 
 **① 中文规则**：每个场景一段人写的授权边界文本（工单、值班单、RoE 等形态），即 Kev 部署时
 运维真实会写的规则。规则是考题，不是提示词。

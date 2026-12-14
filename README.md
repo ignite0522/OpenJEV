@@ -15,15 +15,17 @@ Agent 的工具调用前强制执行：放行、拦截、暂停送审、或要�
 
 ```mermaid
 flowchart LR
-    CALL(["Agent 工具调用"]) --> GW
-    subgraph GW["ToolGateway（有状态）"]
-        direction LR
-        R["1 · RuleEngine<br/>命中即短路"] --> B["2 · Backend<br/>stub / kev / http"] --> F["3 · Policy.fold<br/>按审批模式折叠"] --> E["4 · 强制执行<br/>放行 · 拦截 · 送审 · 补上下文"] --> L["5 · AuditLog<br/>逐行哈希链"]
-    end
+    CALL(["Agent 工具调用"]) --> R["1 · RuleEngine<br/>命中即短路"]
+    R --> B["2 · Backend<br/>stub / kev / http"]
+    B --> F["3 · Policy.fold<br/>按审批模式折叠"]
+    F --> E["4 · 强制执行<br/>放行 · 拦截 · 送审 · 补上下文"]
+    E --> L(["5 · AuditLog<br/>逐行哈希链"])
     DE(["数据引擎（离线）"]) -.->|"只喂金标"| B
+    classDef gateway fill:#e8f0fe,stroke:#3b82c4,stroke-width:2px
+    class R,B,F,E,L gateway
 ```
 
-各阶段职责：RuleEngine 排除资产 / 越界 / 禁止动作 / 时间窗 / 频率并发 / hook 绕过；强制执行含影子模式（只观察不拦截）；AuditLog 的 `verify()` 可检出篡改与删除。
+蓝色五步即 **ToolGateway（有状态）**：RuleEngine 排除资产 / 越界 / 禁止动作 / 时间窗 / 频率并发 / hook 绕过（命中直接短路）；强制执行含影子模式（只观察不拦截）；AuditLog 的 `verify()` 可检出篡改与删除。
 
 决策服务是无状态的，只返回标签与概率；一切有状态、有后果的动作（审批、审计、暂停）都归网关。
 

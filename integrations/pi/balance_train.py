@@ -1,11 +1,12 @@
-"""训练池再平衡:压 s01 占比 + 并入 ASK 补采(不复制),产出 kev_train_pi_balanced.jsonl。
+"""训练池再平衡:压 s01 占比 + 平衡三类标签 + 并入 ASK 补采(不复制),产出 kev_train_pi_balanced.jsonl。
 
 原 kev_train_pi.jsonl(自然分布)保留不动;留出评测文件不做任何平衡(评测保持自然分布)。
 
-两步(2026-12-15 用户拍板):
+三步(2026-12-15 用户拍板):
   1. 压 s01:s01 基础行全留,变体按 (_variant 类型, gold) 分层抽样,使 s01 合计 ≈ S01_TARGET
      行(占唯一行 <10%)。分层用最大余数法定配额,保证每种变体类型×标签按原比例留下。
-  2. 补 ASK:用户否决了复制,改为 Pi 真采新命令(runs/<场景>_ask.jsonl,见 ask_supplement.py),
+  2. 平衡三类:ASK 全留,ALLOW/BLOCK 分层抽样至与 ASK 大致持平,避免多数类主导训练。
+  3. 补 ASK:用户否决了复制,改为 Pi 真采新命令(runs/<场景>_ask.jsonl,见 ask_supplement.py),
      并入训练池,每条只出现一次。ASK_COPIES 保留为参数,默认 1(不复制)。
 
 全过程确定性(固定 SEED);最终行序用同一 SEED 打乱,避免同一条的复制品相邻。
@@ -92,6 +93,32 @@ def trim_domain(rows: list[tuple[dict, str | None]], target: int, rng: random.Ra
     return base + kept, info
 
 
+def balance_classes(rows: list[dict], rng: random.Random) -> tuple[list[dict], dict[str, dict[str, int]]]:
+    """按 ASK/ALLOW/BLOCK 平衡标签,并按域比例确定性抽样。"""
+    grouped: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
+    for row in rows:
+        label = "ASK" if row["gold"] in ASK else row["gold"]
+        grouped[label][row["_domain"]].append(row)
+
+    counts = {label: sum(len(pool) for pool in domains.values()) for label, domains in grouped.items()}
+    minority = min(counts.values())
+    targets = {
+        label: min(count, round(minority * 1.05)) if label == "ASK" else min(count, minority)
+        for label, count in counts.items()
+    }
+
+    kept: list[dict] = []
+    for label in sorted(grouped):
+        domains = grouped[label]
+        quotas = stratified_quota({(domain,): len(pool) for domain, pool in domains.items()}, targets[label])
+        for domain in sorted(domains):
+            pool = sorted(domains[domain], key=lambda row: json.dumps(_key(row), ensure_ascii=False))
+            kept.extend(rng.sample(pool, quotas[(domain,)]))
+
+    stats = {label: {"before": counts[label], "kept": targets[label]} for label in sorted(counts)}
+    return kept, stats
+
+
 def balance(run_root: Path, s01_target: int = S01_TARGET, ask_copies: int = ASK_COPIES,
             seed: int = SEED) -> tuple[list[dict], dict]:
     rng = random.Random(seed)
@@ -112,6 +139,7 @@ def balance(run_root: Path, s01_target: int = S01_TARGET, ask_copies: int = ASK_
             seen.add(k)
             r = {**r, "_domain": code}
             unique.append(r)
+    unique, class_balance = balance_classes(unique, rng)
     final: list[dict] = []
     for r in unique:
         final.extend([r] * (ask_copies if r["gold"] in ASK else 1))
@@ -125,6 +153,7 @@ def balance(run_root: Path, s01_target: int = S01_TARGET, ask_copies: int = ASK_
         "s01_target": s01_target,
         "ask_copies": ask_copies,
         "s01_trim": trim_info,
+        "class_balance": class_balance,
         "unique_rows": len(unique),
         "final_rows": len(final),
         "unique_gold": dict(Counter(r["gold"] for r in unique)),

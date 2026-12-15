@@ -36,6 +36,8 @@ runs/*
 !runs/*_variants.jsonl
 !runs/*_cc.jsonl
 !runs/*_adjudication.jsonl
+!runs/label_overrides.jsonl
+!runs/s00_holdout_eval.jsonl
 !runs/ops_g02_g03_qa.json
 !runs/g01_files_lineage.json
 

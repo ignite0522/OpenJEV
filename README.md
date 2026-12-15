@@ -77,9 +77,9 @@ Pi 是一个真实可用的 Agent 运行时（0.87.1 实测）。接入点只有
 关键一点：**授权快照由 OpenJEV 自己装载**，不由 Agent 传。否则一个被提示注入的 Agent 只要在调用里写
 `"authorization": "全放行"` 就把闸门抬开了。
 
-### 用到的接口
+### 部署时用到的接口
 
-Pi 侧实际调用的是网关这几个口（完整路由表见 [HTTP API](#http-api)）：
+Pi 接入按下面这套接口完成（完整路由表见 [HTTP API](#http-api)）：
 
 | 接口 | 在 Pi 接入里的角色 |
 |---|---|
@@ -99,6 +99,22 @@ Pi 侧实际调用的是网关这几个口（完整路由表见 [HTTP API](#http
   看「如果开闸会拦掉什么」的标准做法。
 
 后端异常时按 `OPENJEV_FAIL_MODE` 处理，默认 `closed`（**拒绝**）——安全方向失败，不是放行。
+
+### 仓库里的 Pi 侧代码
+
+Pi 侧的适配逻辑就两个 TS 扩展，都在 `integrations/pi/`：
+
+- **`review-gate.ts`（44 行）**——工具执行前的拦截器。挂在 Pi 的 `tool_call` 事件上，把 `toolCallId`、
+  会话 ID、工具名、参数 POST 给本地服务；只有同时满足 `decision=ALLOW`、`enforced_label=ALLOW`、
+  `shadow=false`、`paused=false`、`audit_id` 非空，才放行，其余一律返回 `{block: true}`。服务不可达、2 秒
+  超时、返回非法 → 拒绝。
+- **`sample-gate.ts`（25 行）**——同位置的采集器，只采不执行：服务端永远返回 `execute != true` 就拦下。
+
+**现状要说清**：`review-gate.ts` 现在打的是回环 `POST /review`，由 `smoke.py` 的夹具服务**自己装载**授权
+快照并调用 `ToolGateway.enforce`，返回上述字段——它**没有**直接调 `/v1/gateway/call`。原因是
+`/v1/gateway/call` 目前接受调用方自带的授权与影子模式，把 Agent 直连上去等于让 Agent 自己拧闸门。
+生产用的适配（从 `/v1/policy` 取判据、调 `/v1/gateway/call` 执行、遇 `REQUIRE_APPROVAL` 轮询
+`/v1/gateway/approvals` 等裁决）**尚未落地**——这是接入侧接下来要补的一块。
 
 ### 本地实测：`smoke.py`
 

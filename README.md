@@ -482,7 +482,6 @@ openjev/            决策服务 + 网关 + CLI（核心库）
 integrations/pi/    ① Pi 接入网关扩展  ② 数据引擎：场景解析器、采样、judge 复核、变体构建
 bench/              评测脚本与案例（决策四分类 baseline，含训练/留出 JSONL）
 data/               各基准训练候选数据（合成，逐版带 README）
-docs/               工程方案与数据规范文档
 runs/               数据引擎产物与 Pi 接入实测产物（精选入库，其余本地）
 tests/              pytest 全量测试
 ```
@@ -515,17 +514,10 @@ make cov       # 带覆盖率
 
 ### 文档索引
 
-- [第一阶段执行计划 v0.1](docs/01_第一阶段执行计划_v0.1.md)
-- [OpenJEV 工程化方案 v0.1](docs/02_OpenJEV工程化方案_v0.1.md)
-- [需求书补充建议 v1.1](docs/03_需求书补充建议_v1.1.md)
-- [OpenJEV 产品级交付方案 v0.1](docs/04_产品级交付方案_v0.1.md)
-- [OpenJEV 工程交付规划 v1.0](docs/05_工程交付规划_v1.0.md)
-- [统一数据与标注规范 v0.1](docs/07_统一数据与标注规范_v0.1.md)
 - [六套 Web/API 护栏合成候选 v0.4](data/domain_train/v04/README.md)（每套 500 条；有逐条理由和无答案盲标输入；未通过人工验收）
 - [六套 Web/API 护栏复核候选 v0.3](data/domain_train/v03/README.md)（第二轮每套 12 条；含盲标与分歧核对流程）
 - [六套 Web/API 护栏复核候选 v0.2](data/domain_train/v02/README.md)（第一轮每套 12 条；两轮均仅供复核，不可直接训练或作为 SafetyBench）
 - [v0.1 合成初稿与逐条索引](data/domain_train/README.md)（每套 500 条，未通过训练数据质量验收）
-- [JevInfer 借鉴评估 v1.0](docs/06_JevInfer借鉴评估_v1.0.md)
 - [Pi 执行前拦截验证](integrations/pi/README.md)
 - [Pi 调用采样器](integrations/pi/SAMPLER.md)
 - [现有评测数据盘点与采集口径](bench/README.md)

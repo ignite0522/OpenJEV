@@ -43,3 +43,6 @@ runs/*
 .DS_Store
 .idea/
 .vscode/
+
+# Internal delivery documents (local only)
+/docs/

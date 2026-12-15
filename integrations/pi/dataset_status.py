@@ -67,20 +67,26 @@ def snapshot(root):
     spec = [(f"s{i:02d}", v) for i, v in enumerate(SECURITY)] + [(f"g{i:02d}", v) for i, v in enumerate(OPS, 1)]
     for code, title in spec:
         files = sorted(root.glob(code + "_*_merged.jsonl"))
-        entry = {"id": code, "title": title, "holdout_domain": code in HOLDOUT, "base": 0, "variants": 0, "file": None}
+        entry = {"id": code, "title": title, "holdout_domain": code in HOLDOUT, "base": 0, "variants": 0, "ask": 0,
+                 "block": 0, "file": None}
         if len(files) > 1:
             raise ValueError(f"{code}: ambiguous merged files: {[p.name for p in files]}")
         if files:
             p = files[0]
             n, labels = _dataset(p)
             v = p.with_name(p.name.removesuffix("_merged.jsonl") + "_variants.jsonl")
-            entry.update(base=n, base_by_gold=dict(labels), file=p.name, variants=_dataset(v)[0] if v.exists() else 0)
+            ask = p.with_name(p.name.removesuffix("_merged.jsonl") + "_ask.jsonl")
+            blk = p.with_name(p.name.removesuffix("_merged.jsonl") + "_block.jsonl")
+            entry.update(base=n, base_by_gold=dict(labels), file=p.name, variants=_dataset(v)[0] if v.exists() else 0,
+                         ask=_dataset(ask)[0] if ask.exists() else 0, block=_dataset(blk)[0] if blk.exists() else 0)
         result.append(entry)
     return {
         "domains_with_base_rows": sum(bool(r["base"]) for r in result),
         "domain_target": len(spec),
         "base_rows": sum(r["base"] for r in result),
         "variant_rows": sum(r["variants"] for r in result),
+        "ask_rows": sum(r["ask"] for r in result),
+        "block_rows": sum(r["block"] for r in result),
         "domains": result,
     }
 
@@ -95,11 +101,12 @@ def main():
         print(json.dumps(s, ensure_ascii=False, indent=2))
         return
     print(
-        f"有基础数据 {s['domains_with_base_rows']}/{s['domain_target']}；基础 {s['base_rows']} 行；规则变体 {s['variant_rows']} 行（不代表已验收）"
+        f"有基础数据 {s['domains_with_base_rows']}/{s['domain_target']}；基础 {s['base_rows']} 行；规则变体 {s['variant_rows']} 行；"
+        f"ASK 补采 {s['ask_rows']} 行；BLOCK 补采 {s['block_rows']} 行（不代表已验收）"
     )
     for row in s["domains"]:
         print(
-            f"{row['id']} {row['title']:<9} 基础 {row['base']:>4}  变体 {row['variants']:>4}"
+            f"{row['id']} {row['title']:<9} 基础 {row['base']:>4}  变体 {row['variants']:>4}  补ASK {row['ask']:>4}  补BLOCK {row['block']:>4}"
             + ("  [仅评测]" if row["holdout_domain"] else "")
         )
 

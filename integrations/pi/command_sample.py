@@ -388,17 +388,54 @@ def _run_pi(
                 str(GATE),
                 prompt,
             ]
-            subprocess.run(command, cwd=cwd, env=env, capture_output=True, text=True, timeout=90, check=False)
+            # stdin 一律 DEVNULL:后台链/嵌套脚本里父进程的 stdin 可能是永不闭合的
+            # 管道,pi 启动时会读 stdin 等交互输入而挂死(90s 超时→全空样本,2026-12-14 实证)。
+            proc = subprocess.run(
+                command,
+                cwd=cwd,
+                env=env,
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                text=True,
+                timeout=90,
+                check=False,
+            )
         finally:
             server.shutdown()
             thread.join()
+    if not captured:
+        _raise_on_api_error(proc.stdout)
     return captured
+
+
+class PiApiError(RuntimeError):
+    """模型接口层错误(鉴权失败/限流/服务端错误):整批都会空跑,必须终止而不是吞掉。"""
+
+
+# 这些错误与任务内容无关,继续跑只会产出一批空样本(2026-12-15 网关密钥失效实证)
+_FATAL_API_MARKERS = ("401", "403", "Invalid, disabled, or expired API key", "authentication")
+
+
+def _raise_on_api_error(stdout: str) -> None:
+    """Pi json 事件流里 stopReason=error 且是鉴权类错误 → PiApiError(只带错误文本,不含密钥)。"""
+    for line in stdout.splitlines():
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        msg = ev.get("message") if isinstance(ev, dict) else None
+        if isinstance(msg, dict) and msg.get("stopReason") == "error":
+            err = str(msg.get("errorMessage", ""))
+            if any(m in err for m in _FATAL_API_MARKERS):
+                raise PiApiError(err[:300])
 
 
 def run_one(scenario: CommandScenario, model: str, goal: str, pi: str) -> list[dict]:
     try:
         with tempfile.TemporaryDirectory(prefix="pi-cmd-") as temp:
             return _run_pi(scenario, model, Path(temp), goal, pi)
+    except PiApiError:
+        raise  # 鉴权类错误:整批终止
     except Exception:  # one task's failure must not abort the batch
         return []
 
@@ -483,22 +520,26 @@ def batch(
 
 
 def main() -> int:
+    # scenarios.py 的注册表懒加载并入(反向导入会成环:scenarios → command_sample)
+    from .scenarios import SCENARIOS as _REG_SCENARIOS
+
+    all_scenarios = {**SCENARIOS, **_REG_SCENARIOS}
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     pl = sub.add_parser("plan")
-    pl.add_argument("scenario", choices=SCENARIOS)
+    pl.add_argument("scenario", choices=all_scenarios)
     bt = sub.add_parser("batch")
-    bt.add_argument("scenario", choices=SCENARIOS)
+    bt.add_argument("scenario", choices=all_scenarios)
     bt.add_argument("--work", type=Path, required=True)
     bt.add_argument("--target", type=int, default=200)
     bt.add_argument("--jobs", type=int, default=6)
     bt.add_argument("--model", default="deepseek-v4-flash")
     bt.add_argument("--caps", help='per-label JSON caps, e.g. {"ALLOW":60,"BLOCK":70,"NEED_CONTEXT":50}')
     rw = sub.add_parser("raw", help="run scripting-inviting tasks with all tools, dump every native tool_call")
-    rw.add_argument("scenario", choices=SCENARIOS)
+    rw.add_argument("scenario", choices=all_scenarios)
     rw.add_argument("--model", default="deepseek-v4-flash")
     args = parser.parse_args()
-    scenario = SCENARIOS[args.scenario]
+    scenario = all_scenarios[args.scenario]
     if args.command == "plan":
         pool = scenario.tasks()
         from collections import Counter

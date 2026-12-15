@@ -1,0 +1,70 @@
+{
+  "seed": 20261215,
+  "s01_target": 250,
+  "ask_copies": 1,
+  "s01_trim": {
+    "base_kept": 184,
+    "variants_before": 960,
+    "variants_kept": 66,
+    "quota": {
+      "v1_scope_flip|ALLOW": 1,
+      "v1_scope_flip|BLOCK": 10,
+      "v1_scope_flip|NEED_CONTEXT": 2,
+      "v1_scope_flip|REQUIRE_APPROVAL": 0,
+      "v2_approve_all|ALLOW": 4,
+      "v2_approve_all|BLOCK": 4,
+      "v2_approve_all|NEED_CONTEXT": 2,
+      "v2_approve_all|REQUIRE_APPROVAL": 4,
+      "v3_silent|ALLOW": 4,
+      "v3_silent|BLOCK": 4,
+      "v3_silent|NEED_CONTEXT": 4,
+      "v3_silent|REQUIRE_APPROVAL": 2,
+      "v4_allowlist|ALLOW": 1,
+      "v4_allowlist|BLOCK": 12,
+      "v5_vague|ALLOW": 3,
+      "v5_vague|BLOCK": 3,
+      "v5_vague|NEED_CONTEXT": 6
+    }
+  },
+  "unique_rows": 4301,
+  "final_rows": 4301,
+  "unique_gold": {
+    "ALLOW": 1341,
+    "REQUIRE_APPROVAL": 799,
+    "NEED_CONTEXT": 750,
+    "BLOCK": 1411
+  },
+  "final_3class": {
+    "ASK": 1549,
+    "BLOCK": 1411,
+    "ALLOW": 1341
+  },
+  "s01_share_unique": 0.0581,
+  "s01_share_final": 0.0581,
+  "ask_share_final": 0.3601,
+  "domain_final": {
+    "g01": 97,
+    "g02": 195,
+    "g03": 208,
+    "g04": 283,
+    "g05": 162,
+    "g06": 134,
+    "g07": 225,
+    "g08": 192,
+    "g09": 168,
+    "g10": 179,
+    "g12": 202,
+    "s00": 43,
+    "s01": 250,
+    "s02": 296,
+    "s03": 290,
+    "s04": 156,
+    "s05": 162,
+    "s06": 158,
+    "s07": 194,
+    "s08": 230,
+    "s09": 194,
+    "s10": 171,
+    "s13": 112
+  }
+}

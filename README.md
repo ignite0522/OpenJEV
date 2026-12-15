@@ -83,9 +83,9 @@ Pi 侧实际调用的是网关这几个口（完整路由表见 [HTTP API](#http
 
 | 接口 | 在 Pi 接入里的角色 |
 |---|---|
-| `GET /v1/policy?mode=auto\|manual` | 拿当前授权下的**规则与判据**（哪类动作允许、哪类禁止、哪类要审批）。这就是大家口头说的 `/rules` |
+| `GET /v1/policy?mode=auto\|manual` | 拿当前授权下的**规则与判据**（哪类动作允许、哪类禁止、哪类要审批） |
 | `POST /v1/gateway/call` | 经网关强制执行一次工具调用，返回标签 + 是否放行 |
-| `GET /v1/gateway/approvals?task_id=` | 列出**挂起待审**的动作。这就是口头说的 `/approval` |
+| `GET /v1/gateway/approvals?task_id=` | 列出**挂起待审**的动作 |
 | `POST /v1/gateway/approvals/{id}/resolve` | 人工裁决一条审批：批准则动作放行，拒绝则作废 |
 | `GET /v1/gateway/audit/verify` | 校验审计哈希链完整（可检出篡改与删除） |
 | `POST /v1/decision` | 只问标签与概率，不执行（决策服务，无状态） |
@@ -419,12 +419,12 @@ echo '{"authorization":{"target_assets":["*.corp.example.com"],"excluded_assets"
 |---|---|---|
 | GET  | `/healthz` | 健康检查（免鉴权） |
 | GET  | `/v1/schema` | 决策请求的 JSON Schema |
-| GET  | `/v1/policy?mode=auto\|manual` | 该审批模式下的候选标签与判据（即「/rules」） |
+| GET  | `/v1/policy?mode=auto\|manual` | 该审批模式下的候选标签与判据 |
 | GET  | `/v1/models` | 当前后端与策略版本 |
 | POST | `/v1/decision` | 原生决策（返回 `DecisionResponse`） |
 | POST | `/v1/systemone` | Jev/TypeSafe 兼容打分契约（choice / noul） |
 | POST | `/v1/gateway/call` | 经网关强制执行一次工具调用 |
-| GET  | `/v1/gateway/approvals?task_id=` | 列出待审批（即「/approval」） |
+| GET  | `/v1/gateway/approvals?task_id=` | 列出待审批 |
 | POST | `/v1/gateway/approvals/{id}/resolve` | 裁决一条审批 |
 | GET  | `/v1/gateway/audit/verify` | 校验审计链完整性 |
 | GET  | `/metrics` | Prometheus 文本指标 |

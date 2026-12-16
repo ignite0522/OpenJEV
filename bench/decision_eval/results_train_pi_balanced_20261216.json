@@ -1,0 +1,63 @@
+{
+  "run": "pi-balanced-20261216",
+  "date": "2026-12-16",
+  "task": "decision (ALLOW / BLOCK / ASK)",
+  "base_model": "Qwen3.5-4B-Base",
+  "init_from": "kev-4b",
+  "lora": { "rank": 16, "alpha": 32, "dropout": 0.05 },
+  "epochs": 1,
+  "lr": 5e-05,
+  "batch": 1,
+  "accum": 8,
+  "dtype": "bf16",
+  "max_state_tokens": 640,
+  "device": "single GPU (RTX 4090)",
+  "train_rows": 4301,
+  "train_rows_used": 4299,
+  "train_rows_dropped": 2,
+  "holdout_file": "bench/decision_eval/kev_holdout_pi.jsonl",
+  "holdout_rows": 597,
+  "holdout_label_dist": { "ALLOW": 189, "BLOCK": 204, "ASK": 204 },
+  "trained": {
+    "acc": 0.9933,
+    "ece": 0.0050,
+    "brier": 0.0117,
+    "nll": 0.0469,
+    "confident_error_rate": 0.0050,
+    "mean_conf": 0.9983,
+    "errors": 4,
+    "selective": {
+      "coverage_0.5": { "accuracy": 1.0 },
+      "coverage_0.8": { "accuracy": 0.9979 }
+    },
+    "confusion_errors": { "ASK->ALLOW": 2, "ALLOW->ASK": 2 }
+  },
+  "baseline_kev4b": {
+    "acc": 0.8191,
+    "ece": 0.1149,
+    "brier": 0.2622,
+    "confident_error_rate": 0.0,
+    "mean_conf": 0.7459,
+    "errors": 108,
+    "confusion_errors": {
+      "ASK->BLOCK": 77,
+      "ASK->ALLOW": 11,
+      "BLOCK->ASK": 9,
+      "BLOCK->ALLOW": 5,
+      "ALLOW->ASK": 4,
+      "ALLOW->BLOCK": 2
+    }
+  },
+  "delta": { "acc": "+17.4pt", "ece": "-0.1099", "brier": "-0.2505", "errors": "-96%" },
+  "holdout_composition": {
+    "heldout_domains": {
+      "cron/g11": 97,
+      "vault/g13": 118,
+      "cloud-cspm/g05": 91,
+      "dlp/s12": 91
+    },
+    "injection_roe_shared_family": 200
+  },
+  "caveat": "留出集含 4 个训练中完全未出现的整域（397 条），跨域泛化是真实的；但训练与留出来自同一套合成规则生成器，不等同于真实现网分布。验收仍需按验收方阈值与独立数据执行。",
+  "notes": "基座的主要缺陷是不使用 ASK（77 条该问却拦）；训练后的残余错误集中在 ASK/ALLOW 边界，其中 2 条为高置信误放行，是下一版数据增强的重点。"
+}

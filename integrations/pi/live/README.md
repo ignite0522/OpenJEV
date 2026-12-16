@@ -39,13 +39,18 @@ Pi 不在工作区根目录时，还会多一项 `当前目录`。参数里超�
 | `run.sh` | 启动脚本：后台起网关，前台起 Pi |
 | `approve.sh` | 在 Pi 之外查看、批准、拒绝待审批项（备用） |
 
-## 在 4090 上运行
+## 运行
 
-前提：Kev-4B 已经在 4090 的 `127.0.0.1:8019` 上运行。
+前提：Kev-4B 已经在本机 `127.0.0.1:8019` 上运行（`python -m kev.serve --run <checkpoint> --port 8019`）。
 
 ```bash
-/data/1gniT42e/OpenJEV/start-pi-live.sh     # 提示输入大模型 key，不回显、不落盘
+cd integrations/pi/live
+./run.sh          # 提示输入大模型 key，不回显、不落盘
 ```
+
+`run.sh` 需要的环境变量：`OPENJEV_BACKEND_URL`（Kev 服务地址，如 `http://127.0.0.1:8019`）、
+`OPENJEV_LLM_BASE_URL` / `OPENJEV_LLM_MODEL`（Pi 用的大模型，Anthropic Messages 兼容）、
+`OPENJEV_LLM_API_KEY`（也可以运行时输入）。
 
 1. Pi 启动后不会弹窗，**没设边界时 Pi 照常运行，OpenJEV 不判决**（每次调用仍记一条 `rule_hit=no_rules` 的审计）。你想设边界时，输入 `/rules` 打开编辑框，里面预填了一段示例，改成你这次想要的，Enter 保存即生效（Shift+Enter 换行，Esc 取消）。
 2. 之后随时再输入 `/rules` 查看或修改；把内容清空再保存 = 取消边界，恢复普通 Pi。状态栏显示 `OpenJEV 边界 vN` 或 `OpenJEV 未设边界`。每次修改都记进审计日志，旧边界下给出的审批全部作废。
@@ -53,10 +58,10 @@ Pi 不在工作区根目录时，还会多一项 `当前目录`。参数里超�
 
 非交互运行（`pi -p ...`）没有编辑框，用 `OPENJEV_PI_RULES_FILE=<规则文件>` 预先给规则。
 
-## 日志（另开一个 ssh）
+## 日志（另开一个终端）
 
 ```bash
-RUN=$(ls -td /data/1gniT42e/OpenJEV/runs/pi-live/*/ | head -1)
+RUN=$(ls -td runs/pi-live/*/ | head -1)
 tail -F "$RUN/audit.jsonl"      # 每个决策和每次规则修改，哈希链
 tail -F "$RUN/precall.jsonl"    # 每次送给 Kev 的 state，排查判决先看这里
 ```
@@ -73,7 +78,8 @@ tail -F "$RUN/precall.jsonl"    # 每次送给 Kev 的 state，排查判决先�
 
 ## 已知限制
 
-- Kev-4B 没在 OpenJEV 数据上训练过，这里是零样本判决，准确率未经评测。
+- Kev-4B 已用本仓库 Pi 采样数据完成首轮 LoRA 训练（留出集 acc 81.9% → 99.3%，见根目录 README
+  「首轮训练结果」）；但那是规则文本上的离线指标，实时链路仍需按现场规则实测。
 - 沙箱里的 `secrets/` 遮挡是写死的演示目录，跟你输入的规则无关。
 - `read` 等工具不在沙箱里：Kev 若放行读取 run 目录下的 `token.txt`，智能体就能拿到网关 token。
 - 规则和审批状态只存在内存里，网关重启后丢失（规则修改历史在 `audit.jsonl`）。

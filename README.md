@@ -102,7 +102,7 @@ Pi 接入按下面这套接口完成（完整路由表见 [HTTP API](#http-api)�
 
 ### 仓库里的 Pi 侧代码
 
-Pi 侧的适配逻辑就两个 TS 扩展，都在 `integrations/pi/`：
+**两个最小扩展（夹具验证用）**，在 `integrations/pi/`：
 
 - **`review-gate.ts`（44 行）**——工具执行前的拦截器。挂在 Pi 的 `tool_call` 事件上，把 `toolCallId`、
   会话 ID、工具名、参数 POST 给本地服务；只有同时满足 `decision=ALLOW`、`enforced_label=ALLOW`、
@@ -110,11 +110,24 @@ Pi 侧的适配逻辑就两个 TS 扩展，都在 `integrations/pi/`：
   超时、返回非法 → 拒绝。
 - **`sample-gate.ts`（25 行）**——同位置的采集器，只采不执行：服务端永远返回 `execute != true` 就拦下。
 
-**现状要说清**：`review-gate.ts` 现在打的是回环 `POST /review`，由 `smoke.py` 的夹具服务**自己装载**授权
-快照并调用 `ToolGateway.enforce`，返回上述字段——它**没有**直接调 `/v1/gateway/call`。原因是
-`/v1/gateway/call` 目前接受调用方自带的授权与影子模式，把 Agent 直连上去等于让 Agent 自己拧闸门。
-生产用的适配（从 `/v1/policy` 取判据、调 `/v1/gateway/call` 执行、遇 `REQUIRE_APPROVAL` 轮询
-`/v1/gateway/approvals` 等裁决）**尚未落地**——这是接入侧接下来要补的一块。
+**完整形态的适配器**在 `integrations/pi/live/`（从实测环境取回的源码）：`server.py` 是本地评审网关
+（`/pi-rules`、`/pi-review`、`/pi-pending`、`/pi-approve/{id}`、`/pi-reject/{id}`），`live-gate.ts` 是带
+`/rules`、`/approvals` 命令的 Pi 扩展，另有 `bash-sandbox.ts`（OS 沙箱）、`llm-provider.ts`、`run.sh`。
+
+它的关键设计：
+
+- **网关里没有策略规则**，`RuleEngine` 关闭——边界由人在 Pi 里用 `/rules` 输入，原样作为 `state.规则`
+  交给 Kev 判决；没设边界就不判决，Pi 照常运行；
+- Kev 只收到三样：`规则`、`动作`（工具+参数，超 300 字截断）、`涉及路径`（只写中立事实：工作区内相对
+  路径、目录列子目录、工作区外标注，不打"禁止区"标签）；
+- **fail-closed**：Kev 不可达或返回不合契约 → `BLOCK`；
+- `REQUIRE_APPROVAL` 走人工审批：绑定「同会话 + 同工具 + 完全相同参数」，批准只放行一次；
+- `/rules` 每次修改版本号 +1、写审计、**作废旧边界下的审批**、并把新边界同步告知模型；
+- 判决与规则变更都进哈希链审计（`audit.jsonl`），每次送 Kev 的输入留在 `precall.jsonl`。
+
+与夹具版的区别：夹具的 `/review` 端点**自己装载**测试授权快照；live 版由服务端持有授权与令牌分发，
+Pi 扩展只带 Bearer token 调本地回环——这正是"授权由服务端装、不接受调用方传"的安全形态。
+`/v1/gateway/call` 目前仍接受调用方自带授权与影子模式，所以 Agent 不应直连该端点。
 
 ### 本地实测：`smoke.py`
 
